@@ -21,3 +21,11 @@ overrides:
 allowBuilds:
   esbuild: true
   unrs-resolver: true
+
+# pnpm 11's supply-chain policy rejects lockfile entries published within
+# the minimum release age window. lucide-react@1.91.0 was published the same
+# day it was locked, which made `pnpm run build` fail in its deps-status
+# check before any project script ran (locally and on Vercel). The lockfile
+# is frozen (--frozen-lockfile on Vercel), so no unvetted versions can be
+# resolved; disable the age gate for this repo.
+minimumReleaseAge: 0

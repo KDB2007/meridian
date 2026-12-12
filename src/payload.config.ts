@@ -41,7 +41,10 @@ export default buildConfig({
   collections: [Admins, Users, DailyReflections, ActivityEvents, Media, Folders, Tags],
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URI || '',
+      // DATABASE_URI is the canonical name (see .env.example); DATABASE_URL
+      // is accepted as fallback because Vercel's Neon integration injects
+      // that name automatically.
+      connectionString: process.env.DATABASE_URI || process.env.DATABASE_URL || '',
     },
     // Schema is managed by migrations (src/migrations). `pnpm build` runs
     // `payload migrate` before building, so Vercel deploys apply pending
