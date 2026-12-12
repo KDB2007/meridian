@@ -24,7 +24,6 @@
     "@payloadcms/translations": "4.0.0-beta.12",
     "@payloadcms/ui": "4.0.0-beta.12",
     "graphql": "^16.8.1",
-    "html-react-parser": "^5.2.10",
     "lucide-react": "^1.91.0",
     "monaco-editor": "0.55.1",
     "motion": "^15.0.2",

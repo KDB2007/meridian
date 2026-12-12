@@ -74,7 +74,7 @@ const SEASON_SCORE_PRESETS: Record<SeasonId, OnboardingAnswers['baselineScores']
 }
 
 const VALID_SEASONS = new Set<SeasonId>(['rebuilding', 'drifting', 'restless', 'juggling'])
-const SAMPLE_NAMES = ['Maya', 'Noah', 'Sora', 'Leo']
+
 
 export default function OnboardingFlow() {
   const router = useRouter()
@@ -965,21 +965,7 @@ export default function OnboardingFlow() {
                         Good to meet you, {answers.name.trim()}. Take a slow breath—this will only
                         take two quiet minutes.
                       </p>
-                    ) : (
-                      <div className="mt-5 flex flex-wrap items-center gap-2">
-                        <span className="text-xs text-[#8F8274]">Or try a quick name:</span>
-                        {SAMPLE_NAMES.map((sample) => (
-                          <button
-                            key={sample}
-                            type="button"
-                            onClick={() => setAnswers((prev) => ({ ...prev, name: sample }))}
-                            className="cursor-pointer rounded-full border border-[#DFD3C0] bg-[#FCF9F3] px-3 py-1 text-xs text-[#5C5044] transition-colors hover:border-[#C85A32]"
-                          >
-                            {sample}
-                          </button>
-                        ))}
-                      </div>
-                    )}
+                    ) : null}
                   </div>
                 </div>
               )}
