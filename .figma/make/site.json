@@ -1,0 +1,10 @@
+{
+  "description": "A personalized self-improvement app that helps users set meaningful goals, build lasting habits, and stay motivated with a warm, engaging dashboard and progress tracking.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

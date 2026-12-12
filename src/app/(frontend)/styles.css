@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --color-linen: #f6f1e7;
+  --color-paper: #fcf9f3;
+  --color-sand: #ede4d5;
+  --color-espresso: #211b16;
+  --color-umber: #63574b;
+  --color-stone: #8f8274;
+  --color-terracotta: #c85a32;
+  --color-terracotta-deep: #a94723;
+  --color-honey: #d8902a;
+  --color-obsidian: #161412;
+  --color-obsidian-soft: #211e1a;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f6f1e7;
+    color: #211b16;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f6f1e7;
+    color: #211b16;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(200, 90, 50, 0.18);
+    color: #211b16;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid #c85a32;
+    outline-offset: 2px;
+  }
+}
+
+input[type="range"].meridian-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #e5dac9;
+  outline: none;
+}
+
+input[type="range"].meridian-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--slider-accent, #c85a32);
+  border: 3px solid #fcf9f3;
+  box-shadow: 0 2px 8px rgba(33, 27, 22, 0.22);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"].meridian-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 3px 12px rgba(33, 27, 22, 0.28);
+}
+
+input[type="range"].meridian-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--slider-accent, #c85a32);
+  border: 3px solid #fcf9f3;
+  box-shadow: 0 2px 8px rgba(33, 27, 22, 0.22);
+  cursor: pointer;
+}
+
+.paper-grain {
+  background-image: radial-gradient(rgba(33, 27, 22, 0.035) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.figma-custom-code-fragment {
+  display: contents;
+}
+
+.figma-bypass-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  transform: translateY(-150%);
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  padding: 8px 12px;
+  font: 600 14px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.figma-bypass-link:focus {
+  transform: translateY(0);
+}
