@@ -5,6 +5,7 @@ import {
   payloadUserToProfile,
   profileToPayloadData,
   recordActivityEvent,
+  sanitizeRituals,
 } from '@/lib/meridian-mapper'
 import { getPayloadClient } from '@/lib/payload'
 import type { OnboardingAnswers } from '@/types/meridian'
@@ -15,6 +16,10 @@ export async function POST(request: Request) {
       email?: string
       password?: string
       answers?: OnboardingAnswers
+      // Optional rituals the user picked via Swap on the blueprint screen.
+      // Only slot-for-slot replacements whose pillar matches the generated
+      // slot are honored (after sanitization); anything else is ignored.
+      rituals?: unknown
     }
 
     const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
@@ -54,6 +59,17 @@ export async function POST(request: Request) {
     }
 
     const freshProfile = createProfileFromOnboarding(answers)
+
+    if (Array.isArray(body.rituals)) {
+      const sanitized = sanitizeRituals(body.rituals)
+      freshProfile.rituals = freshProfile.rituals.map((slot, i) => {
+        const candidate = sanitized[i]
+        return candidate && candidate.pillar === slot.pillar
+          ? { ...candidate, id: slot.id, completed: false }
+          : slot
+      })
+    }
+
     const allowlistedData = profileToPayloadData(freshProfile)
     const payload = await getPayloadClient()
 

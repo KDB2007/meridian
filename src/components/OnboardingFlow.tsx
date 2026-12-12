@@ -20,6 +20,7 @@ import {
   Sun,
   Sunset,
   Moon,
+  Shuffle,
   Volume2,
   VolumeX,
 } from 'lucide-react'
@@ -43,7 +44,13 @@ import {
 } from '@/data/meridianData'
 import { downloadBlueprintKeepsake } from '@/utils/exportBlueprint'
 import { playHexChime, playResonantChord, playSoftTap } from '@/utils/sound'
-import type { OnboardingAnswers, PillarId, SeasonId, UserProfile } from '@/types/meridian'
+import type {
+  DailyRitual,
+  OnboardingAnswers,
+  PillarId,
+  SeasonId,
+  UserProfile,
+} from '@/types/meridian'
 
 const DEFAULT_ANSWERS: OnboardingAnswers = {
   name: '',
@@ -116,6 +123,8 @@ export default function OnboardingFlow() {
 
   const [sealProgress, setSealProgress] = useState(0)
   const [isSealing, setIsSealing] = useState(false)
+  // Per-slot swap counts on the blueprint reveal (0 = generated ritual).
+  const [ritualSwapCounts, setRitualSwapCounts] = useState<Record<number, number>>({})
   const sealIntervalRef = useRef<number | null>(null)
   const trackedStartRef = useRef(false)
   const trackedRevealRef = useRef(false)
@@ -159,6 +168,11 @@ export default function OnboardingFlow() {
       }),
     }).catch(() => {})
   }, [initialSeason])
+
+  // Fresh ritual swaps each time the blueprint is revealed with new answers
+  useEffect(() => {
+    if (step === 11) setRitualSwapCounts({})
+  }, [step])
 
   // Weaving transition (step 10) -> reveal (step 11)
   useEffect(() => {
@@ -266,6 +280,26 @@ export default function OnboardingFlow() {
       ? { physical: 14, social: 14, discipline: 14, mental: 14, intellect: 14, ambition: 14 }
       : answers.baselineScores
 
+  // Generated rituals with any blueprint-screen swaps applied. Used both
+  // for the reveal preview and for what is actually saved on seal.
+  const buildPreviewRituals = (): DailyRitual[] => {
+    const generated = generateRitualsForAnswers(answers)
+    return generated.map((ritual, i) => {
+      const alternates = PILLARS[ritual.pillar].quickWins
+        .filter((w) => w.title !== ritual.title)
+        .map((w) => ({
+          ...ritual,
+          title: w.title,
+          subtitle: PILLARS[ritual.pillar].tagline,
+          minutes: w.minutes,
+          xp: w.xp + 2,
+          completed: false,
+        }))
+      const pool = [ritual, ...alternates]
+      return pool[(ritualSwapCounts[i] ?? 0) % pool.length]
+    })
+  }
+
   const handleSealAndSave = async () => {
     if (submitting) return
     setAuthError(null)
@@ -275,6 +309,7 @@ export default function OnboardingFlow() {
       setSubmitting(true)
       try {
         const refreshed = createProfileFromOnboarding(answers)
+        refreshed.rituals = buildPreviewRituals()
         const res = await fetch('/api/app/profile', {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
@@ -319,6 +354,7 @@ export default function OnboardingFlow() {
           email: cleanEmail,
           password,
           answers,
+          rituals: buildPreviewRituals(),
         }),
       })
       const data = (await res.json()) as { ok?: boolean; error?: string }
@@ -435,7 +471,7 @@ export default function OnboardingFlow() {
   // Emotional Payoff: Living Blueprint Reveal + Save & Seal Page One (Step 11)
   if (step === 11) {
     const mentorLetter = synthesizeMentorLetter(answers)
-    const previewRituals = generateRitualsForAnswers(answers)
+    const previewRituals = buildPreviewRituals()
     const { current: archetype } = getArchetypeForScores(answers.baselineScores)
     const anchorMeta = PILLARS[answers.anchorPillar]
     const projectedScores = compute90DayProjection(
@@ -594,8 +630,13 @@ export default function OnboardingFlow() {
                   </span>
                 </div>
 
+                <p className="mt-2 text-xs text-[#8F8274]">
+                  Use Swap on any ritual to try a different fit — your three picks are what gets
+                  saved.
+                </p>
+
                 <div className="mt-4 space-y-3">
-                  {previewRituals.map((ritual) => {
+                  {previewRituals.map((ritual, ritualIndex) => {
                     const meta = PILLARS[ritual.pillar]
                     return (
                       <div
@@ -618,10 +659,27 @@ export default function OnboardingFlow() {
                           <p className="mt-1 text-sm font-medium text-[#211B16]">{ritual.title}</p>
                           <p className="mt-0.5 text-xs text-[#6E6154]">{ritual.subtitle}</p>
                         </div>
-                        <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#FCF9F3] border border-[#E6DAC8] px-2.5 py-1 font-mono text-[10px] text-[#63574B]">
-                          <Clock className="h-2.5 w-2.5" />
-                          {ritual.minutes}m
-                        </span>
+                        <div className="flex shrink-0 flex-col items-end gap-2">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#FCF9F3] border border-[#E6DAC8] px-2.5 py-1 font-mono text-[10px] text-[#63574B]">
+                            <Clock className="h-2.5 w-2.5" />
+                            {ritual.minutes}m
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              playSoftTap(soundEnabled)
+                              setRitualSwapCounts((prev) => ({
+                                ...prev,
+                                [ritualIndex]: (prev[ritualIndex] ?? 0) + 1,
+                              }))
+                            }}
+                            aria-label={`Swap the ${meta.label} ritual for another option`}
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#E6DAC8] bg-[#FCF9F3] px-2.5 py-1 text-xs font-medium text-[#63574B] transition-colors hover:border-[#C85A32] hover:text-[#211B16]"
+                          >
+                            <Shuffle className="h-3 w-3" />
+                            Swap
+                          </button>
+                        </div>
                       </div>
                     )
                   })}

@@ -502,9 +502,180 @@ const RITUAL_LIBRARY: Record<
   },
 };
 
-export function generateRitualsForAnswers(answers: OnboardingAnswers): DailyRitual[] {
-  const chosen: PillarId[] = [answers.anchorPillar];
+/**
+ * Counter-habit rituals dedicated to each friction, per pace tier.
+ * Slot 3 of the ritual trio is drawn from here (not the generic pillar
+ * library) so the friction a user named produces a recognizably
+ * different task. Pillar comes from FRICTION_OPTIONS[].pillarHint.
+ */
+const FRICTION_RITUALS: Record<
+  string,
+  Record<PaceId, { title: string; subtitle: string; minutes: number; xp: number }>
+> = {
+  scrolling: {
+    gentle: {
+      title: 'Tonight, your phone charges outside the bedroom',
+      subtitle: 'Help future-you wake up slower and calmer.',
+      minutes: 5,
+      xp: 8,
+    },
+    steady: {
+      title: 'First work block of the day, phone in another room',
+      subtitle: 'Start before the feed starts you.',
+      minutes: 20,
+      xp: 10,
+    },
+    deep: {
+      title: '45-minute phone-stack deep block',
+      subtitle: 'Phone face-down across the room while you build one real piece.',
+      minutes: 45,
+      xp: 13,
+    },
+  },
+  promises: {
+    gentle: {
+      title: 'Keep the one 5-minute promise you set this morning',
+      subtitle: 'Tiny kept promises rebuild self-trust faster than grand plans.',
+      minutes: 5,
+      xp: 8,
+    },
+    steady: {
+      title: "Write tonight's one non-negotiable, then keep it",
+      subtitle: "Choose tomorrow's single must-do before bed — then honor just that.",
+      minutes: 15,
+      xp: 10,
+    },
+    deep: {
+      title: 'Evening review: every promise kept or honestly missed',
+      subtitle: "No shame, just data — five honest minutes that protect tomorrow's word.",
+      minutes: 20,
+      xp: 12,
+    },
+  },
+  empty: {
+    gentle: {
+      title: '5-minute daylight + water reset',
+      subtitle: 'Light and water before caffeine — borrow energy from the morning.',
+      minutes: 5,
+      xp: 8,
+    },
+    steady: {
+      title: '15-minute walk after your next meal',
+      subtitle: 'A post-meal walk beats the afternoon crash you keep medicating with scrolling.',
+      minutes: 15,
+      xp: 10,
+    },
+    deep: {
+      title: '30-minute energy session: move, shower, eat protein',
+      subtitle: 'Rebuild the reserve instead of borrowing from tomorrow.',
+      minutes: 30,
+      xp: 12,
+    },
+  },
+  disconnected: {
+    gentle: {
+      title: 'Send one warm check-in you have been meaning to send',
+      subtitle: 'No agenda — just proof that people still matter to you.',
+      minutes: 5,
+      xp: 8,
+    },
+    steady: {
+      title: 'One phone-down conversation, fully present',
+      subtitle: 'Give someone fifteen undivided minutes today.',
+      minutes: 15,
+      xp: 10,
+    },
+    deep: {
+      title: 'Plan one real gathering or long call this week',
+      subtitle: 'Put a date on connection before the week fills up.',
+      minutes: 30,
+      xp: 12,
+    },
+  },
+  overthinking: {
+    gentle: {
+      title: 'Write the loop down in three honest lines',
+      subtitle: 'Get the spinning thought onto paper where it can sit still.',
+      minutes: 5,
+      xp: 8,
+    },
+    steady: {
+      title: '10-minute brain dump, then the smallest next action',
+      subtitle: 'Empty the noise, then underline the very first step.',
+      minutes: 10,
+      xp: 10,
+    },
+    deep: {
+      title: '20-minute worry window: scheduled thinking, then close it',
+      subtitle: 'Give overthinking an appointment — outside it, you are free.',
+      minutes: 20,
+      xp: 12,
+    },
+  },
+  potential: {
+    gentle: {
+      title: '7-minute brave step: send, draft, or sketch the thing',
+      subtitle: 'Imperfect and sent beats perfect and imagined.',
+      minutes: 7,
+      xp: 8,
+    },
+    steady: {
+      title: "20 minutes on the project you'd brag about if it worked",
+      subtitle: 'Future-you is quietly rooting for this exact block.',
+      minutes: 20,
+      xp: 10,
+    },
+    deep: {
+      title: '40-minute needle-mover toward your biggest goal',
+      subtitle: 'One focused block on the thing that changes the year.',
+      minutes: 40,
+      xp: 13,
+    },
+  },
+};
 
+/** Season scales every ritual's minutes: heavy seasons shrink the ask. */
+const SEASON_MINUTES_SCALE: Record<SeasonId, number> = {
+  rebuilding: 1,
+  drifting: 0.85,
+  restless: 1.1,
+  juggling: 0.7,
+};
+
+/** Slot 3 (the friction ritual) is framed by the season the user named. */
+const SEASON_FRAMES: Record<SeasonId, string> = {
+  rebuilding: 'Lay the foundation:',
+  drifting: 'Wake up gently:',
+  restless: 'Channel the spark:',
+  juggling: 'Protect the pause:',
+};
+
+/** Slot 1 (the anchor ritual) is styled by what keeps the user going. */
+const MOTIVATION_LINES: Record<MotivationId, string> = {
+  visual: 'Track it where you can see it — let the hex show the proof.',
+  'gentle-nudge': 'Small counts double here — showing up is the win, guilt stays outside.',
+  'self-trust': 'One promise, kept quietly, logged honestly.',
+  purpose: 'Tie it to your why — the promise you wrote for your next 90 days.',
+};
+
+/** Slot 2 (the lowest-score ritual) is timed to the user's golden window. */
+const WINDOW_LINES: Record<RhythmTimeId, string> = {
+  morning: 'Best placed early — before the day asks anything of you.',
+  midday: 'Made for your midday exhale — a reset in the middle of the noise.',
+  evening: 'Let it close your day — dim the screens after.',
+};
+
+const lowerFirst = (s: string) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+
+export function generateRitualsForAnswers(answers: OnboardingAnswers): DailyRitual[] {
+  const scaleMinutes = (m: number) =>
+    Math.max(3, Math.round(m * SEASON_MINUTES_SCALE[answers.season]));
+
+  const frictionById = (id: string) => FRICTION_OPTIONS.find((f) => f.id === id);
+  // User's own friction order matters: onboarding records picks in order.
+  const frictionIds = (answers.frictions || []).filter((id) => frictionById(id));
+
+  const chosen: PillarId[] = [answers.anchorPillar];
   const sortedLowest = [...PILLAR_ORDER]
     .filter((id) => !chosen.includes(id))
     .sort((a, b) => answers.baselineScores[a] - answers.baselineScores[b]);
@@ -513,25 +684,59 @@ export function generateRitualsForAnswers(answers: OnboardingAnswers): DailyRitu
     chosen.push(sortedLowest[0]);
   }
 
-  const frictionHint = FRICTION_OPTIONS.find((f) => answers.frictions.includes(f.id))?.pillarHint;
-  const thirdCandidate =
-    frictionHint && !chosen.includes(frictionHint)
-      ? frictionHint
-      : sortedLowest[1] || 'mental';
-  chosen.push(thirdCandidate);
+  // Slot 3: dedicated counter-habit ritual for a friction. Prefer the first
+  // friction (in the user's order) whose pillar is not already taken; if
+  // every friction points at a chosen pillar, still use friction #1's
+  // dedicated text instead of a generic template.
+  const unusedFrictionId = frictionIds.find(
+    (id) => !chosen.includes(frictionById(id)!.pillarHint),
+  );
+  const slot3FrictionId = unusedFrictionId || frictionIds[0];
+  const slot3Pillar = slot3FrictionId
+    ? frictionById(slot3FrictionId)!.pillarHint
+    : sortedLowest[1] || 'mental';
+  const slot3Template = slot3FrictionId
+    ? FRICTION_RITUALS[slot3FrictionId][answers.pace]
+    : RITUAL_LIBRARY[slot3Pillar][answers.pace];
 
-  return chosen.map((pillar, index) => {
-    const template = RITUAL_LIBRARY[pillar][answers.pace];
-    return {
-      id: `ritual-${pillar}-${index}`,
-      title: template.title,
-      subtitle: template.subtitle,
-      pillar,
-      minutes: template.minutes,
-      xp: template.xp,
-      completed: false,
-    };
-  });
+  const promiseWords = (answers.futurePromise || '').trim().split(/\s+/).filter(Boolean);
+  const promiseEcho = promiseWords.length
+    ? ` Your words: "${promiseWords.slice(0, 8).join(' ')}${promiseWords.length > 8 ? '…' : ''}"`
+    : '';
+
+  const slots: { pillar: PillarId; title: string; subtitle: string; minutes: number; xp: number }[] = [
+    {
+      pillar: answers.anchorPillar,
+      title: RITUAL_LIBRARY[answers.anchorPillar][answers.pace].title,
+      subtitle: `${RITUAL_LIBRARY[answers.anchorPillar][answers.pace].subtitle} ${MOTIVATION_LINES[answers.motivation]}${promiseEcho}`,
+      minutes: RITUAL_LIBRARY[answers.anchorPillar][answers.pace].minutes,
+      xp: RITUAL_LIBRARY[answers.anchorPillar][answers.pace].xp,
+    },
+    {
+      pillar: sortedLowest[0] || 'mental',
+      title: RITUAL_LIBRARY[sortedLowest[0] || 'mental'][answers.pace].title,
+      subtitle: `${RITUAL_LIBRARY[sortedLowest[0] || 'mental'][answers.pace].subtitle} ${WINDOW_LINES[answers.bestTime]}`,
+      minutes: RITUAL_LIBRARY[sortedLowest[0] || 'mental'][answers.pace].minutes,
+      xp: RITUAL_LIBRARY[sortedLowest[0] || 'mental'][answers.pace].xp,
+    },
+    {
+      pillar: slot3Pillar,
+      title: slot3Template.title,
+      subtitle: `${SEASON_FRAMES[answers.season]} ${lowerFirst(slot3Template.subtitle)}`,
+      minutes: slot3Template.minutes,
+      xp: slot3Template.xp,
+    },
+  ];
+
+  return slots.map((slot, index) => ({
+    id: `ritual-${slot.pillar}-${index}`,
+    title: slot.title,
+    subtitle: slot.subtitle,
+    pillar: slot.pillar,
+    minutes: scaleMinutes(slot.minutes),
+    xp: slot.xp,
+    completed: false,
+  }));
 }
 
 export function getAlternateRitual(
