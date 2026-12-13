@@ -1249,7 +1249,7 @@ export interface HumanStory {
 export const HUMAN_STORIES: HumanStory[] = [
   {
     id: 'clara',
-    name: 'Clara, 28',
+    name: 'Clara',
     chapter: 'Rebuilding from burnout',
     quote:
       'Other habit apps made me feel guilty by day four. Watching my Day-1 silhouette stay behind my new hex made small walks and ten-minute exhales feel genuinely sacred.',
@@ -1265,7 +1265,7 @@ export const HUMAN_STORIES: HumanStory[] = [
   },
   {
     id: 'devon',
-    name: 'Devon, 24',
+    name: 'Devon',
     chapter: 'Escaping quiet autopilot',
     quote:
       'I was scrolling away every evening wondering why weeks blurred together. Just one 20-minute single-tab ritual and my weekly offline Sunday morning woke my whole life back up.',
@@ -1281,7 +1281,7 @@ export const HUMAN_STORIES: HumanStory[] = [
   },
   {
     id: 'priya',
-    name: 'Priya, 31',
+    name: 'Priya',
     chapter: 'Shipping what she kept postponing',
     quote:
       'Seeing my 90-day promise pinned beside my rituals every morning stopped me from overthinking. Forty-five calm days later, my first independent release is finally live.',

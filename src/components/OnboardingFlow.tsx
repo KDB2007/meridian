@@ -58,7 +58,7 @@ import type {
 const DEFAULT_ANSWERS: OnboardingAnswers = {
   name: '',
   season: 'restless',
-  frictions: ['scrolling'],
+  frictions: [],
   baselineScores: {
     physical: 32,
     social: 38,
@@ -112,6 +112,20 @@ export default function OnboardingFlow() {
     }
     return DEFAULT_ANSWERS
   })
+  // Which questions the user has explicitly answered. Defaults in
+  // `answers` are placeholders only — Continue stays gated until each
+  // core question is actually picked (see canAdvance).
+  const [explicit, setExplicit] = useState({
+    season: Boolean(initialSeason),
+    sliders: false,
+    anchor: false,
+    pace: false,
+    bestTime: false,
+    motivation: false,
+  })
+  const markExplicit = (
+    key: 'season' | 'sliders' | 'anchor' | 'pace' | 'bestTime' | 'motivation',
+  ) => setExplicit((prev) => ({ ...prev, [key]: true }))
   const [inspectedPillar, setInspectedPillar] = useState<PillarId>('physical')
   const [pulseKey, setPulseKey] = useState(0)
   const [hasCustomizedSliders, setHasCustomizedSliders] = useState(false)
@@ -146,6 +160,8 @@ export default function OnboardingFlow() {
               ...(initialSeason ? { season: initialSeason } : {}),
               name: prev.name || data.profile!.answers.name,
             }))
+            // Returning user already answered everything once.
+            setExplicit({ season: true, sliders: true, anchor: true, pace: true, bestTime: true, motivation: true })
           }
         }
       })
@@ -171,6 +187,12 @@ export default function OnboardingFlow() {
       }),
     }).catch(() => {})
   }, [initialSeason])
+
+  // New question starts at the top of the page (otherwise the sticky
+  // header clips the heading at the previous scroll offset)
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [step])
 
   // Fresh ritual swaps each time the blueprint is revealed with new answers
   useEffect(() => {
@@ -218,6 +240,12 @@ export default function OnboardingFlow() {
 
   const handleSelectSeason = (season: SeasonId) => {
     playSoftTap(soundEnabled)
+    markExplicit('season')
+    if (!hasCustomizedSliders) {
+      // Scores reset to the new season's preset — that needs a fresh
+      // explicit keep/touch at Question 04.
+      setExplicit((prev) => ({ ...prev, sliders: false }))
+    }
     setAnswers((prev) => ({
       ...prev,
       season,
@@ -242,6 +270,7 @@ export default function OnboardingFlow() {
 
   const handleSliderChange = (pillar: PillarId, value: number) => {
     setHasCustomizedSliders(true)
+    markExplicit('sliders')
     setInspectedPillar(pillar)
     setAnswers((prev) => ({
       ...prev,
@@ -254,8 +283,14 @@ export default function OnboardingFlow() {
 
   const canAdvance = (() => {
     if (step === 1) return answers.name.trim().length > 0
+    if (step === 2) return explicit.season
     if (step === 3) return answers.frictions.length > 0
-    return true
+    if (step === 4) return explicit.sliders
+    if (step === 5) return explicit.anchor
+    if (step === 6) return explicit.pace
+    if (step === 7) return explicit.bestTime
+    if (step === 8) return explicit.motivation
+    return true // step 9 (future promise) is optional
   })()
 
   const goNext = () => {
@@ -278,10 +313,28 @@ export default function OnboardingFlow() {
     }
   }
 
+  // Stay honestly flat until the sliders question (Q4): before that the
+  // shape is not yet known, whatever the placeholder defaults say.
   const companionScores =
-    step === 1
+    step < 4
       ? { physical: 14, social: 14, discipline: 14, mental: 14, intellect: 14, ambition: 14 }
       : answers.baselineScores
+
+  const wovenPct = Math.round(
+    ([
+      answers.name.trim().length > 0,
+      explicit.season,
+      answers.frictions.length > 0,
+      explicit.sliders,
+      explicit.anchor,
+      explicit.pace,
+      explicit.bestTime,
+      explicit.motivation,
+      step >= TOTAL_QUESTIONS,
+    ].filter(Boolean).length /
+      TOTAL_QUESTIONS) *
+      100,
+  )
 
   // Generated rituals with any blueprint-screen swaps applied. Used both
   // for the reveal preview and for what is actually saved on seal.
@@ -806,6 +859,17 @@ export default function OnboardingFlow() {
                               Sign in
                             </Link>
                           </p>
+                          <p>
+                            By creating an account you agree to our{' '}
+                            <Link href="/terms" className="font-medium text-[#C85A32] underline">
+                              Terms
+                            </Link>{' '}
+                            and{' '}
+                            <Link href="/privacy" className="font-medium text-[#C85A32] underline">
+                              Privacy Policy
+                            </Link>
+                            .
+                          </p>
                         </>
                       ) : (
                         <p>Your refreshed rituals and baseline will sync immediately.</p>
@@ -939,7 +1003,7 @@ export default function OnboardingFlow() {
               </svg>
               <div className="min-w-0">
                 <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#CFC6B8]">
-                  LIVE HEX · {Math.round((step / TOTAL_QUESTIONS) * 100)}% WOVEN
+                  LIVE HEX · {wovenPct}% WOVEN
                 </p>
                 <p className="truncate text-xs text-[#F6F1E7]">
                   <span
@@ -951,6 +1015,11 @@ export default function OnboardingFlow() {
                   </span>
                   {answers.name.trim() ? ` · ${answers.name.trim()}` : ''}
                 </p>
+                {step < 4 && (
+                  <p className="mt-0.5 text-[11px] text-[#CFC6B8]">
+                    Your shape takes form at Question 04
+                  </p>
+                )}
               </div>
             </div>
 
@@ -1061,7 +1130,7 @@ export default function OnboardingFlow() {
 
                   <div className="mt-7 grid gap-3.5 sm:grid-cols-2">
                     {SEASONS.map((season) => {
-                      const active = answers.season === season.id
+                      const active = explicit.season && answers.season === season.id
                       return (
                         <button
                           key={season.id}
@@ -1201,6 +1270,16 @@ export default function OnboardingFlow() {
                       )
                     })}
                   </div>
+
+                  {!explicit.sliders && (
+                    <button
+                      type="button"
+                      onClick={() => markExplicit('sliders')}
+                      className="mt-4 cursor-pointer rounded-full border border-[#C85A32]/50 bg-[#FCF9F3] px-4 py-2 text-sm font-medium text-[#A94723] transition-colors hover:border-[#C85A32]"
+                    >
+                      These feel right — keep them as-is
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -1221,7 +1300,7 @@ export default function OnboardingFlow() {
                   <div className="mt-7 grid gap-3 sm:grid-cols-2">
                     {PILLAR_ORDER.map((pillarId) => {
                       const meta = PILLARS[pillarId]
-                      const selected = answers.anchorPillar === pillarId
+                      const selected = explicit.anchor && answers.anchorPillar === pillarId
                       return (
                         <button
                           key={pillarId}
@@ -1229,6 +1308,7 @@ export default function OnboardingFlow() {
                           onClick={() => {
                             playSoftTap(soundEnabled)
                             setAnswers((prev) => ({ ...prev, anchorPillar: pillarId }))
+                            markExplicit('anchor')
                             setInspectedPillar(pillarId)
                             triggerPulse()
                           }}
@@ -1284,7 +1364,7 @@ export default function OnboardingFlow() {
 
                   <div className="mt-7 space-y-3.5">
                     {PACE_OPTIONS.map((opt) => {
-                      const active = answers.pace === opt.id
+                      const active = explicit.pace && answers.pace === opt.id
                       return (
                         <button
                           key={opt.id}
@@ -1292,6 +1372,7 @@ export default function OnboardingFlow() {
                           onClick={() => {
                             playSoftTap(soundEnabled)
                             setAnswers((prev) => ({ ...prev, pace: opt.id }))
+                            markExplicit('pace')
                           }}
                           className={`cursor-pointer w-full text-left rounded-2xl border p-5 transition-all flex items-center justify-between gap-4 ${
                             active
@@ -1340,7 +1421,7 @@ export default function OnboardingFlow() {
 
                   <div className="mt-7 grid gap-3.5 sm:grid-cols-3">
                     {RHYTHM_TIMES.map((slot) => {
-                      const active = answers.bestTime === slot.id
+                      const active = explicit.bestTime && answers.bestTime === slot.id
                       const Icon =
                         slot.id === 'morning' ? Sun : slot.id === 'midday' ? Sunset : Moon
                       return (
@@ -1350,6 +1431,7 @@ export default function OnboardingFlow() {
                           onClick={() => {
                             playSoftTap(soundEnabled)
                             setAnswers((prev) => ({ ...prev, bestTime: slot.id }))
+                            markExplicit('bestTime')
                           }}
                           className={`cursor-pointer text-left rounded-2xl border p-5 transition-all ${
                             active
@@ -1395,7 +1477,7 @@ export default function OnboardingFlow() {
 
                   <div className="mt-7 grid gap-3.5 sm:grid-cols-2">
                     {MOTIVATION_OPTIONS.map((opt) => {
-                      const active = answers.motivation === opt.id
+                      const active = explicit.motivation && answers.motivation === opt.id
                       return (
                         <button
                           key={opt.id}
@@ -1403,6 +1485,7 @@ export default function OnboardingFlow() {
                           onClick={() => {
                             playSoftTap(soundEnabled)
                             setAnswers((prev) => ({ ...prev, motivation: opt.id }))
+                            markExplicit('motivation')
                           }}
                           className={`cursor-pointer text-left rounded-2xl border p-5 transition-all ${
                             active
@@ -1541,7 +1624,7 @@ export default function OnboardingFlow() {
                 LIVE MAP PREVIEW
               </span>
               <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#C85A32]">
-                {step === 1 ? 'Awakening...' : `${Math.round((step / TOTAL_QUESTIONS) * 100)}% woven`}
+                {step === 1 ? 'Awakening...' : `${wovenPct}% woven`}
               </span>
             </div>
 
@@ -1549,13 +1632,19 @@ export default function OnboardingFlow() {
               scores={companionScores}
               selectedPillar={inspectedPillar}
               onSelectPillar={setInspectedPillar}
-              anchorPillar={step >= 5 ? answers.anchorPillar : undefined}
+              anchorPillar={explicit.anchor ? answers.anchorPillar : undefined}
               variant="obsidian"
               compact
-              showReadout={step >= 2}
+              showReadout={step >= 4}
               pulseKey={pulseKey}
               eyebrow={answers.name.trim() ? `${answers.name.trim().toUpperCase()}.` : 'SKILLS.'}
             />
+
+            {step < 4 && (
+              <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-[#8F8274]">
+                Your shape takes form at Question 04
+              </p>
+            )}
 
             <div className="mt-4 rounded-2xl border border-[#E4D8C6] bg-[#FCF9F3] p-4 text-xs text-[#63574B]">
               <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#8F8274]">
@@ -1568,7 +1657,7 @@ export default function OnboardingFlow() {
                     {answers.name.trim() || 'Waiting for hello...'}
                   </span>
                 </p>
-                {step >= 2 && (
+                {explicit.season && (
                   <p>
                     <span className="text-[#8F8274]">Season:</span>{' '}
                     <span className="font-medium text-[#211B16]">
@@ -1576,7 +1665,7 @@ export default function OnboardingFlow() {
                     </span>
                   </p>
                 )}
-                {step >= 5 && (
+                {explicit.anchor && (
                   <p>
                     <span className="text-[#8F8274]">30-Day Anchor:</span>{' '}
                     <span
@@ -1587,7 +1676,7 @@ export default function OnboardingFlow() {
                     </span>
                   </p>
                 )}
-                {step >= 6 && (
+                {explicit.pace && (
                   <p>
                     <span className="text-[#8F8274]">Daily Space:</span>{' '}
                     <span className="font-medium text-[#211B16]">

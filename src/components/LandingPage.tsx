@@ -111,8 +111,13 @@ export default function LandingPage() {
     <div className="min-h-screen bg-[#F6F1E7] text-[#211B16] paper-grain">
       {/* Minimal Editorial Header */}
       <header className="sticky top-0 z-40 border-b border-[#E5DAC8]/80 bg-[#F6F1E7]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-          <BrandMark />
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 py-4 sm:px-8">
+          <span className="hidden min-[420px]:contents">
+            <BrandMark />
+          </span>
+          <span className="min-[420px]:hidden">
+            <BrandMark compact />
+          </span>
 
           <nav className="hidden items-center gap-8 text-sm text-[#63574B] md:flex">
             <a href="#living-hex" className="transition-colors hover:text-[#211B16]">
@@ -122,10 +127,13 @@ export default function LandingPage() {
               Why it feels different
             </a>
             <a href="#stories" className="transition-colors hover:text-[#211B16]">
-              Real shifts
+              Example journeys
             </a>
             <a href="#archetypes" className="transition-colors hover:text-[#211B16]">
               Archetypes
+            </a>
+            <a href="#pricing" className="transition-colors hover:text-[#211B16]">
+              Pricing
             </a>
           </nav>
 
@@ -133,7 +141,7 @@ export default function LandingPage() {
             {sessionUser ? (
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#211B16] px-4 py-2 text-xs sm:text-sm font-medium text-[#FCF9F3] shadow-sm transition-colors hover:bg-[#C85A32]"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#211B16] px-4 py-2 text-xs font-medium text-[#FCF9F3] shadow-sm transition-colors hover:bg-[#C85A32] sm:text-sm"
               >
                 {sessionUser.name}&apos;s Sanctuary
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -142,14 +150,14 @@ export default function LandingPage() {
               <>
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium text-[#63574B] transition-colors hover:bg-[#EDE4D5] hover:text-[#211B16]"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-xs font-medium text-[#63574B] transition-colors hover:bg-[#EDE4D5] hover:text-[#211B16] sm:px-3.5 sm:text-sm"
                 >
                   <LogIn className="h-3.5 w-3.5" />
                   Sign in
                 </Link>
                 <Link
                   href="/onboarding"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#C85A32] px-4 py-2 text-xs sm:text-sm font-medium text-[#FCF9F3] shadow-sm transition-all hover:bg-[#AE4A25] active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#C85A32] px-4 py-2 text-xs font-medium text-[#FCF9F3] shadow-sm transition-all hover:bg-[#AE4A25] active:scale-[0.98] sm:text-sm"
                 >
                   Begin your map
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -337,10 +345,11 @@ export default function LandingPage() {
             <div className="relative">
               <div className="overflow-hidden rounded-[28px] border border-[#E6DAC8] bg-[#EDE4D5] shadow-[0_24px_50px_-28px_rgba(33,27,22,0.3)]">
                 <Image
-                  src="/editorial-morning.png"
+                  src="/editorial-morning.webp"
                   alt="Warm morning sunlight streaming over a linen journal and ceramic coffee cup on an oak desk"
                   width={1280}
                   height={1024}
+                  sizes="(max-width: 768px) 100vw, 640px"
                   className="aspect-[5/4] w-full object-cover"
                 />
               </div>
@@ -424,11 +433,15 @@ export default function LandingPage() {
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-xl">
               <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
-                DAY 01 VS. DAY 45 · QUIET PROOF
+                DAY 01 VS. DAY 45 · ILLUSTRATED EXAMPLES
               </p>
               <h2 className="mt-3 font-serif text-3xl leading-[1.15] font-normal text-[#211B16] sm:text-4xl">
-                How three tiny daily rituals reshape a real life in six weeks.
+                How three tiny daily rituals could reshape a life in six weeks.
               </h2>
+              <p className="mt-3 text-sm text-[#63574B]">
+                These journeys are illustrations showing how a hex can move — they are not real
+                users, and the scores are not measured results.
+              </p>
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -631,6 +644,84 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Pricing & FAQ */}
+      <section id="pricing" className="border-b border-[#E5DAC8] bg-[#F6F1E7] py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
+            HONEST PRICING · NO SURPRISES
+          </p>
+          <h2 className="mt-3 max-w-2xl font-serif text-3xl leading-[1.15] font-normal text-[#211B16] sm:text-4xl">
+            Free while Meridian is in beta.
+          </h2>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#63574B] sm:text-base">
+            Everything you see here — your living hex, daily rituals, reflections, and every mark
+            you earn — is free during beta. No card required. If paid plans ever arrive, we will
+            announce them clearly well before anything changes for existing accounts.
+          </p>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-12">
+            <div className="rounded-[26px] border border-[#211B16] bg-[#161412] p-7 text-[#F6F1E7] shadow-[0_24px_50px_-24px_rgba(22,20,18,0.55)] lg:col-span-5">
+              <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#E8A252]">
+                Meridian Beta
+              </p>
+              <p className="mt-3 font-serif text-5xl font-normal">
+                $0{' '}
+                <span className="align-middle font-sans text-sm text-[#CFC6B8]">while in beta</span>
+              </p>
+              <ul className="mt-6 space-y-2.5 text-sm leading-relaxed text-[#E8DFCF]">
+                <li>· Your living hex from nine honest questions</li>
+                <li>· Three daily rituals sized to your pace and season</li>
+                <li>· Evening reflections and a weekly quest</li>
+                <li>· Archetype titles and badges you keep forever</li>
+                <li>· Your data stays yours — see our Privacy Policy</li>
+              </ul>
+              <Link
+                href="/onboarding"
+                className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#C85A32] px-6 py-3 text-sm font-medium text-[#FCF9F3] transition-colors hover:bg-[#AE4A25]"
+              >
+                Begin your map — free
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="space-y-3 lg:col-span-7">
+              {[
+                {
+                  q: 'Is Meridian really free?',
+                  a: 'Yes — during beta everything is free and no payment details are collected. If paid plans are introduced later, they will be announced clearly in advance; nothing changes silently.',
+                },
+                {
+                  q: 'What do you store about me?',
+                  a: 'Your email, your password (stored hashed, never readable by us), your onboarding answers, rituals, scores and reflections, and basic usage events like completing a ritual. We never sell personal data. Full details are in our Privacy Policy.',
+                },
+                {
+                  q: 'How much time does this take?',
+                  a: 'Onboarding takes about two minutes. After that, your three daily rituals are sized to the pace you choose — gentle sparks of 5–8 minutes, a daily rhythm of 15–20, or deeper work of 30+ — and they shrink automatically on heavy days.',
+                },
+                {
+                  q: 'Can I delete my account and data?',
+                  a: 'Yes. Contact us using the details in our Privacy Policy and we will delete your account and its associated data. Badges and reflections tied to the account are removed with it.',
+                },
+                {
+                  q: 'Is Meridian therapy or medical advice?',
+                  a: 'No. Meridian is a self-improvement and habit tool. It is not a substitute for professional medical, mental-health, or therapy services — please seek qualified support if you need it.',
+                },
+              ].map((item) => (
+                <details
+                  key={item.q}
+                  className="group rounded-2xl border border-[#E4D8C6] bg-[#FCF9F3] px-5 py-4"
+                >
+                  <summary className="cursor-pointer list-none font-serif text-[17px] text-[#211B16] [&::-webkit-details-marker]:hidden">
+                    {item.q}
+                  </summary>
+                  <p className="mt-2 text-sm leading-relaxed text-[#63574B]">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Warm Closing Invitation */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-28">
         <div className="mx-auto max-w-5xl overflow-hidden rounded-[32px] border border-[#E2D4BF] bg-[#EDE4D5] p-8 sm:p-14 text-center relative">
@@ -673,6 +764,17 @@ export default function LandingPage() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-xs text-[#8F8274] sm:flex-row sm:px-8">
           <BrandMark />
           <p>Meridian · Built for warm, steady self-trust across all six pillars.</p>
+          <nav className="flex items-center gap-5">
+            <Link href="/privacy" className="transition-colors hover:text-[#211B16]">
+              Privacy
+            </Link>
+            <Link href="/terms" className="transition-colors hover:text-[#211B16]">
+              Terms
+            </Link>
+            <a href="#pricing" className="transition-colors hover:text-[#211B16]">
+              Pricing & FAQ
+            </a>
+          </nav>
         </div>
       </footer>
     </div>

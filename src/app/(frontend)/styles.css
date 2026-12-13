@@ -87,4 +87,17 @@ input[type="range"].meridian-slider::-moz-range-thumb {
   background-size: 20px 20px;
 }
 
+/* Keyboard focus ring for SVG pillar buttons in HexRadar */
+.hex-pillar-btn {
+  outline: none;
+}
+.hex-pillar-btn:focus-visible .hex-focus-ring {
+  opacity: 1;
+}
+.hex-focus-ring {
+  opacity: 0;
+  transition: opacity 150ms ease;
+  pointer-events: none;
+}
+
 

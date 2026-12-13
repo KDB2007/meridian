@@ -207,7 +207,7 @@ export default function HexRadar({
               <button
                 type="button"
                 onClick={() => setShowProjection(false)}
-                className={`cursor-pointer rounded-full px-2.5 py-1 transition-all ${
+                className={`inline-flex min-h-[32px] cursor-pointer items-center rounded-full px-2.5 py-1 transition-all ${
                   !viewingProjection
                     ? isObsidian
                       ? 'bg-[#F6F1E7] text-[#161412] font-semibold'
@@ -222,7 +222,7 @@ export default function HexRadar({
               <button
                 type="button"
                 onClick={() => setShowProjection(true)}
-                className={`cursor-pointer rounded-full px-2.5 py-1 transition-all ${
+                className={`inline-flex min-h-[32px] cursor-pointer items-center rounded-full px-2.5 py-1 transition-all ${
                   viewingProjection
                     ? 'bg-[#E8A246] text-[#161412] font-semibold'
                     : isObsidian
@@ -240,7 +240,7 @@ export default function HexRadar({
               type="button"
               onClick={onToggleVariant}
               title={isObsidian ? 'Switch to Sunlit Paper' : 'Switch to Studio Obsidian'}
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors cursor-pointer ${
                 isObsidian
                   ? 'bg-white/[0.06] text-[#CFC6B8] hover:bg-white/[0.12]'
                   : 'bg-[#EFE7DA] text-[#63574B] hover:bg-[#E6DAC7]'
@@ -267,8 +267,8 @@ export default function HexRadar({
         <svg
           viewBox="-24 0 408 312"
           className="w-full h-auto overflow-visible select-none"
-          role="img"
-          aria-label="Six pillar living hex chart"
+          role="group"
+          aria-label="Six pillar living hex chart. Tab to a pillar name, then press Enter to inspect it."
         >
           <defs>
             <radialGradient id={`hexFill-${variant}`} cx="50%" cy="50%" r="55%">
@@ -398,6 +398,7 @@ export default function HexRadar({
             return (
               <motion.g
                 key={`dot-${pillarId}`}
+                aria-hidden="true"
                 animate={{ x: pt.x, y: pt.y }}
                 transition={{ type: 'spring', stiffness: 140, damping: 19 }}
                 className={onSelectPillar ? 'cursor-pointer' : undefined}
@@ -429,9 +430,41 @@ export default function HexRadar({
             return (
               <g
                 key={`label-${pillarId}`}
+                role={onSelectPillar ? 'button' : undefined}
+                tabIndex={onSelectPillar ? 0 : -1}
+                aria-label={
+                  onSelectPillar
+                    ? `${meta.label}, score ${Math.round(displayedScores[pillarId])}${isSelected ? ', selected' : ''}. Activate to inspect.`
+                    : undefined
+                }
+                aria-pressed={onSelectPillar ? isSelected : undefined}
                 onClick={() => onSelectPillar?.(pillarId)}
-                className={onSelectPillar ? 'cursor-pointer group' : undefined}
+                onFocus={() => onSelectPillar?.(pillarId)}
+                onKeyDown={(e) => {
+                  if (!onSelectPillar) return
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    onSelectPillar(pillarId)
+                  }
+                }}
+                className={onSelectPillar ? 'hex-pillar-btn cursor-pointer group' : undefined}
               >
+                {onSelectPillar && (
+                  <>
+                    <rect x={pos.x - 38} y={pos.y - 14} width={76} height={28} fill="transparent" />
+                    <circle
+                      cx={pos.x}
+                      cy={pos.y - 4}
+                      r={17}
+                      fill="none"
+                      stroke={col}
+                      strokeWidth={1.2}
+                      strokeDasharray="3 3"
+                      className="hex-focus-ring"
+                      aria-hidden="true"
+                    />
+                  </>
+                )}
                 <text
                   x={pos.x}
                   y={pos.y}
