@@ -422,7 +422,7 @@ const RITUAL_LIBRARY: Record<
   },
   discipline: {
     gentle: {
-      title: 'Keep one 5-minute phone-free start to your main task',
+      title: 'Keep one 5-minute distraction-free start to your main task',
       subtitle: 'Crossing the starting line is 80% of self-trust.',
       minutes: 5,
       xp: 8,
@@ -435,7 +435,7 @@ const RITUAL_LIBRARY: Record<
     },
     deep: {
       title: 'Protect a 45-minute deep work sanctuary block',
-      subtitle: 'Phone in another room. Build something you will be glad exists tonight.',
+      subtitle: 'A closed door and a clear desk. Build something you will be glad exists tonight.',
       minutes: 45,
       xp: 13,
     },
@@ -520,14 +520,14 @@ const FRICTION_RITUALS: Record<
       xp: 8,
     },
     steady: {
-      title: 'First work block of the day, phone in another room',
-      subtitle: 'Start before the feed starts you.',
+      title: 'Swap one scroll-break for a 20-minute feed-free reset',
+      subtitle: 'Walk, stretch, music — anything in. Notice the urge, change the channel.',
       minutes: 20,
       xp: 10,
     },
     deep: {
-      title: '45-minute phone-stack deep block',
-      subtitle: 'Phone face-down across the room while you build one real piece.',
+      title: 'One full evening with feeds closed',
+      subtitle: 'Books, people, or glorious boredom — let ideas show up in the empty space.',
       minutes: 45,
       xp: 13,
     },
@@ -554,8 +554,8 @@ const FRICTION_RITUALS: Record<
   },
   empty: {
     gentle: {
-      title: '5-minute daylight + water reset',
-      subtitle: 'Light and water before caffeine — borrow energy from the morning.',
+      title: 'Fuel check: protein + a full glass of water before noon',
+      subtitle: 'Borrowed energy always comes due — fuel first, then push.',
       minutes: 5,
       xp: 8,
     },
@@ -566,36 +566,36 @@ const FRICTION_RITUALS: Record<
       xp: 10,
     },
     deep: {
-      title: '30-minute energy session: move, shower, eat protein',
-      subtitle: 'Rebuild the reserve instead of borrowing from tomorrow.',
+      title: '30-minute wind-down: dim lights, warm shower, screens low',
+      subtitle: "Energy is built the night before — protect tomorrow's battery.",
       minutes: 30,
       xp: 12,
     },
   },
   disconnected: {
     gentle: {
-      title: 'Send one warm check-in you have been meaning to send',
-      subtitle: 'No agenda — just proof that people still matter to you.',
+      title: 'Text the person you have quietly drifted from',
+      subtitle: 'No occasion needed — one honest line to someone you miss.',
       minutes: 5,
       xp: 8,
     },
     steady: {
-      title: 'One phone-down conversation, fully present',
-      subtitle: 'Give someone fifteen undivided minutes today.',
+      title: 'Put a walk or meal with someone in the calendar this week',
+      subtitle: 'Connection that lives only in intentions fades. Give it a date.',
       minutes: 15,
       xp: 10,
     },
     deep: {
-      title: 'Plan one real gathering or long call this week',
-      subtitle: 'Put a date on connection before the week fills up.',
+      title: 'Properly catch up with someone you have not spoken to in months',
+      subtitle: 'Pick up where you left off — a real conversation, not logistics.',
       minutes: 30,
       xp: 12,
     },
   },
   overthinking: {
     gentle: {
-      title: 'Write the loop down in three honest lines',
-      subtitle: 'Get the spinning thought onto paper where it can sit still.',
+      title: 'Say the spinning thought out loud, exactly as it sounds',
+      subtitle: 'Heard once, outside your head, a loop loses its echo.',
       minutes: 5,
       xp: 8,
     },
@@ -614,20 +614,20 @@ const FRICTION_RITUALS: Record<
   },
   potential: {
     gentle: {
-      title: '7-minute brave step: send, draft, or sketch the thing',
-      subtitle: 'Imperfect and sent beats perfect and imagined.',
+      title: "7 minutes learning something you're a complete beginner at",
+      subtitle: 'Potential grows where you are willing to be bad at first.',
       minutes: 7,
       xp: 8,
     },
     steady: {
-      title: "20 minutes on the project you'd brag about if it worked",
-      subtitle: 'Future-you is quietly rooting for this exact block.',
+      title: 'Share one rough piece of work with someone safe',
+      subtitle: 'Potential that stays private stays theoretical. Let one person see it rough.',
       minutes: 20,
       xp: 10,
     },
     deep: {
-      title: '40-minute needle-mover toward your biggest goal',
-      subtitle: 'One focused block on the thing that changes the year.',
+      title: 'Ship the smallest real version of the thing to one real person',
+      subtitle: 'Not perfect — shipped. Real feedback beats private fantasy.',
       minutes: 40,
       xp: 13,
     },
