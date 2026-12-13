@@ -593,6 +593,7 @@ export default function DashboardView() {
 
         <div className="mt-7 grid gap-6 lg:grid-cols-12 lg:gap-7">
           <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-24">
             <HexRadar
               scores={profile.scores}
               baselineScores={profile.answers.baselineScores}
@@ -630,6 +631,66 @@ export default function DashboardView() {
                 <Download className="h-3 w-3" />
                 Keepsake
               </button>
+            </div>
+
+            </div>
+
+            <div className="mt-6 rounded-[26px] border border-[#E7DCCB] bg-[#FCF9F3] p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#8F8274]">
+                  Your Marks
+                </p>
+                <p className="font-mono text-[10px] text-[#B3A695]">
+                  {earnedBadgeMap.size} of {BADGE_CATALOG.length} earned · kept forever
+                </p>
+              </div>
+
+              <div className="mt-4 grid grid-cols-4 gap-x-2 gap-y-4">
+                {BADGE_CATALOG.map((meta) => {
+                  const earned = earnedBadgeMap.get(meta.id)
+                  return (
+                    <div key={meta.id} className="flex flex-col items-center gap-1.5 text-center">
+                      <BadgeMedallion badgeId={meta.id} earned={Boolean(earned)} size="sm" />
+                      <span className="font-mono text-[8.5px] leading-tight tracking-[0.12em] uppercase text-[#8F8274]">
+                        {meta.title}
+                      </span>
+                      {earned ? (
+                        <span className="text-[9px] leading-none text-[#B3A695]">
+                          {new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(
+                            new Date(earned.unlockedAt),
+                          )}
+                        </span>
+                      ) : (
+                        <span className="px-0.5 text-[9px] leading-tight text-[#B3A695]">{meta.essence}</span>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+
+              <div className="mt-4 border-t border-[#EFE7DA] pt-3.5">
+                {archetypeInfo.next ? (
+                  <>
+                    <p className="text-xs text-[#63574B]">
+                      Next title:{' '}
+                      <span className="font-medium text-[#211B16]">{archetypeInfo.next.title}</span> —{' '}
+                      {archetypeInfo.pointsToNext} avg pts to go
+                    </p>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#EFE7DA]">
+                      <div
+                        className="h-full rounded-full bg-[#C85A32] transition-[width] duration-500"
+                        style={{ width: `${archetypeInfo.progressPct}%` }}
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <p className="text-xs text-[#63574B]">
+                    Highest title reached —{' '}
+                    <span className="font-medium text-[#211B16]">{archetypeInfo.current.title}</span>. Every mark
+                    from here is a bonus.
+                  </p>
+                )}
+              </div>
             </div>
 
             <div className="mt-6 rounded-[26px] border border-[#E7DCCB] bg-[#FCF9F3] p-5">
@@ -709,63 +770,6 @@ export default function DashboardView() {
               )}
             </div>
 
-            <div className="mt-6 rounded-[26px] border border-[#E7DCCB] bg-[#FCF9F3] p-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#8F8274]">
-                  Your Marks
-                </p>
-                <p className="font-mono text-[10px] text-[#B3A695]">
-                  {earnedBadgeMap.size} of {BADGE_CATALOG.length} earned · kept forever
-                </p>
-              </div>
-
-              <div className="mt-4 grid grid-cols-4 gap-x-2 gap-y-4">
-                {BADGE_CATALOG.map((meta) => {
-                  const earned = earnedBadgeMap.get(meta.id)
-                  return (
-                    <div key={meta.id} className="flex flex-col items-center gap-1.5 text-center">
-                      <BadgeMedallion badgeId={meta.id} earned={Boolean(earned)} size="sm" />
-                      <span className="font-mono text-[8.5px] leading-tight tracking-[0.12em] uppercase text-[#8F8274]">
-                        {meta.title}
-                      </span>
-                      {earned ? (
-                        <span className="text-[9px] leading-none text-[#B3A695]">
-                          {new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(
-                            new Date(earned.unlockedAt),
-                          )}
-                        </span>
-                      ) : (
-                        <span className="px-0.5 text-[9px] leading-tight text-[#B3A695]">{meta.essence}</span>
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
-
-              <div className="mt-4 border-t border-[#EFE7DA] pt-3.5">
-                {archetypeInfo.next ? (
-                  <>
-                    <p className="text-xs text-[#63574B]">
-                      Next title:{' '}
-                      <span className="font-medium text-[#211B16]">{archetypeInfo.next.title}</span> —{' '}
-                      {archetypeInfo.pointsToNext} avg pts to go
-                    </p>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#EFE7DA]">
-                      <div
-                        className="h-full rounded-full bg-[#C85A32] transition-[width] duration-500"
-                        style={{ width: `${archetypeInfo.progressPct}%` }}
-                      />
-                    </div>
-                  </>
-                ) : (
-                  <p className="text-xs text-[#63574B]">
-                    Highest title reached —{' '}
-                    <span className="font-medium text-[#211B16]">{archetypeInfo.current.title}</span>. Every mark
-                    from here is a bonus.
-                  </p>
-                )}
-              </div>
-            </div>
           </div>
 
           <div className="lg:col-span-7">
@@ -836,6 +840,22 @@ export default function DashboardView() {
                   </button>
                 </div>
 
+                <div
+                  className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#EFE7DA]"
+                  role="progressbar"
+                  aria-valuenow={keptCount}
+                  aria-valuemin={0}
+                  aria-valuemax={profile.rituals.length}
+                  aria-label="Rituals kept today"
+                >
+                  <div
+                    className="h-full rounded-full bg-[#C85A32] transition-[width] duration-500"
+                    style={{
+                      width: `${profile.rituals.length ? (keptCount / profile.rituals.length) * 100 : 0}%`,
+                    }}
+                  />
+                </div>
+
                 {addingRitual && (
                   <div className="mt-4 rounded-2xl border border-dashed border-[#D9CAB4] bg-[#FFFDF9] p-3">
                     <label
@@ -883,7 +903,7 @@ export default function DashboardView() {
                         key={ritual.id}
                         className={`rounded-2xl border p-3.5 transition-colors ${
                           ritual.completed
-                            ? 'border-[#E6D9C6] bg-[#FBF6ED]'
+                            ? 'border-[#D9A679]/70 bg-[#FBF3EA]'
                             : 'border-[#EADDCA] bg-[#FFFDF9]'
                         }`}
                       >
@@ -928,6 +948,11 @@ export default function DashboardView() {
                                 <Clock className="h-2.5 w-2.5" />
                                 {ritual.minutes}m
                               </span>
+                              {ritual.completed && (
+                                <span className="rounded-full bg-[#C85A32] px-2 py-0.5 font-mono text-[9px] font-semibold tracking-[0.12em] uppercase text-[#FCF9F3]">
+                                  Kept
+                                </span>
+                              )}
                               {ritual.isCustom && (
                                 <span className="font-mono text-[9px] tracking-[0.12em] uppercase text-[#B3A695]">
                                   Yours
@@ -936,9 +961,7 @@ export default function DashboardView() {
                             </span>
                             <span
                               className={`mt-1.5 block text-[14.5px] font-medium leading-snug ${
-                                ritual.completed
-                                  ? 'text-[#A79A88] line-through'
-                                  : 'text-[#211B16]'
+                                ritual.completed ? 'text-[#8F8274]' : 'text-[#211B16]'
                               }`}
                             >
                               {ritual.title}
