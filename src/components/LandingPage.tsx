@@ -7,7 +7,6 @@ import { useRouter } from 'next/navigation'
 import { motion } from 'motion/react'
 import {
   ArrowRight,
-  Clock,
   Compass,
   Flame,
   HeartHandshake,
@@ -179,7 +178,7 @@ export default function LandingPage() {
           className="pointer-events-none absolute top-16 right-0 h-[420px] w-[420px] rounded-full bg-[#C85A32]/10 blur-3xl"
         />
 
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-12 pb-20 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:pt-16 lg:pb-28">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-10 pb-14 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:pt-14 lg:pb-16">
           {/* Left Editorial Copy */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -197,11 +196,11 @@ export default function LandingPage() {
               <em className="italic font-light text-[#C85A32]">come home to.</em>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5C5044] sm:text-[1.08rem]">
-              Most self-improvement apps treat you like a machine to optimize—until one missed
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#5C5044] sm:text-[1.08rem]">
+              Most self-improvement apps treat you like a machine to optimize — until one missed
               streak makes you close them forever. Meridian starts with nine honest questions,
-              reveals your living six-pillar shape, and welcomes you back each day to three
-              gentle rituals that quietly compound.
+              reveals your living six-pillar shape, and brings you back each day to three rituals
+              that compound.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -242,23 +241,7 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="mt-7 grid max-w-lg grid-cols-3 gap-4 border-t border-[#E4D9C7] pt-5">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#8F8274]">01.</p>
-                <p className="mt-1 text-sm font-medium text-[#211B16]">2-min reflection</p>
-                <p className="text-xs text-[#6E6154]">9 deeply personal prompts</p>
-              </div>
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#8F8274]">02.</p>
-                <p className="mt-1 text-sm font-medium text-[#211B16]">Living 6-pillar hex</p>
-                <p className="text-xs text-[#6E6154]">Synced across devices</p>
-              </div>
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#8F8274]">03.</p>
-                <p className="mt-1 text-sm font-medium text-[#211B16]">Zero streak shame</p>
-                <p className="text-xs text-[#6E6154]">Grace days built in</p>
-              </div>
-            </div>
+
           </motion.div>
 
           {/* Right Interactive Living Hex Instrument */}
@@ -339,8 +322,8 @@ export default function LandingPage() {
       </section>
 
       {/* Editorial Storytelling Spread with Bespoke Photography */}
-      <section id="philosophy" className="border-y border-[#E5DAC8] bg-[#FCF9F3] py-20 sm:py-28">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+      <section id="philosophy" className="border-y border-[#E5DAC8] bg-[#FCF9F3] py-14 sm:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <div className="relative">
               <div className="overflow-hidden rounded-[28px] border border-[#E6DAC8] bg-[#EDE4D5] shadow-[0_24px_50px_-28px_rgba(33,27,22,0.3)]">
@@ -374,35 +357,33 @@ export default function LandingPage() {
               Gamified enough to crave returning. Calm enough to actually trust.
             </h2>
 
-            <div className="mt-8 space-y-6">
-              <div className="flex gap-4 border-b border-[#EFE7DA] pb-6">
+            <div className="mt-6 space-y-5">
+              <div className="flex gap-4 border-b border-[#EFE7DA] pb-5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F6EDE0] text-[#C85A32]">
                   <HeartHandshake className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl text-[#211B16]">
+                  <h3 className="font-serif text-lg text-[#211B16]">
                     Onboarding that listens, not interrogates
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#63574B]">
-                    Before you ever see a task, Meridian asks nine warm questions about your
-                    current season, energy leaks, and 90-day promise—then weaves your personal
-                    Living Blueprint right before your eyes.
+                    Nine honest questions about your season, energy leaks, and 90-day promise —
+                    woven into your Living Blueprint before you see a single task.
                   </p>
                 </div>
               </div>
 
-              <div className="flex gap-4 border-b border-[#EFE7DA] pb-6">
+              <div className="flex gap-4 border-b border-[#EFE7DA] pb-5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF5F0] text-[#19875E]">
                   <Compass className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl text-[#211B16]">
+                  <h3 className="font-serif text-lg text-[#211B16]">
                     Your whole life in one living shape
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#63574B]">
-                    Physical, Social, Discipline, Mental, Intellect, Ambition. Every small ritual
-                    or unplanned win visibly expands your hex, turning quiet invisible effort into
-                    tangible proof.
+                    Six pillars, one shape. Every ritual and unplanned win visibly expands your
+                    hex — invisible effort becomes tangible proof.
                   </p>
                 </div>
               </div>
@@ -412,13 +393,12 @@ export default function LandingPage() {
                   <Flame className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl text-[#211B16]">
+                  <h3 className="font-serif text-lg text-[#211B16]">
                     Momentum with grace days built in
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#63574B]">
-                    Life happens. Missing a day never flashes red or wipes your progress to zero.
-                    You keep your rhythm, check in with your inner weather, and pick right back up
-                    with a 3-minute micro-ritual.
+                    Missing a day never flashes red or wipes your progress. Grace days keep your
+                    rhythm — pick back up with a 3-minute micro-ritual.
                   </p>
                 </div>
               </div>
@@ -428,7 +408,7 @@ export default function LandingPage() {
       </section>
 
       {/* Interactive "Day 1 vs. Day 45" Human Stories Section */}
-      <section id="stories" className="py-20 sm:py-28 border-b border-[#E5DAC8] bg-[#F6F1E7]">
+      <section id="stories" className="py-14 sm:py-20 border-b border-[#E5DAC8] bg-[#F6F1E7]">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-xl">
@@ -470,7 +450,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-12 items-center">
+          <div className="mt-8 grid gap-6 lg:grid-cols-12 items-center">
             <div className="lg:col-span-5">
               <div className="mb-3 flex items-center justify-between px-1">
                 <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8F8274]">
@@ -521,7 +501,7 @@ export default function LandingPage() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-[28px] border border-[#E4D8C6] bg-[#FCF9F3] p-7 sm:p-8 shadow-sm">
+              <div className="rounded-[28px] border border-[#E4D8C6] bg-[#FCF9F3] p-6 sm:p-7 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C85A32]">
                     {activeStory.archetypeShift}
@@ -531,7 +511,7 @@ export default function LandingPage() {
                   </span>
                 </div>
 
-                <blockquote className="mt-4 font-serif text-2xl leading-snug italic text-[#211B16] sm:text-[1.65rem]">
+                <blockquote className="mt-3 font-serif text-xl leading-snug italic text-[#211B16] sm:text-[1.35rem]">
                   &ldquo;{activeStory.quote}&rdquo;
                 </blockquote>
 
@@ -539,34 +519,27 @@ export default function LandingPage() {
                   — {activeStory.name} · {activeStory.chapter}
                 </p>
 
-                <div className="mt-7 border-t border-[#EFE7DA] pt-6">
+                <div className="mt-5 border-t border-[#EFE7DA] pt-5">
                   <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8F8274]">
                     THE EXACT THREE RITUALS THAT MOVED THIS HEX
                   </p>
-                  <div className="mt-3.5 grid gap-3 sm:grid-cols-3">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     {activeStory.threeRituals.map((r) => {
                       const meta = PILLARS[r.pillar]
                       return (
-                        <div
+                        <span
                           key={r.title}
-                          className="rounded-2xl border border-[#ECE2D3] bg-[#F8F3EA] p-3.5"
+                          title={`${meta.label} · ${r.minutes} minutes`}
+                          className="inline-flex items-center gap-2 rounded-full border border-[#ECE2D3] bg-[#F8F3EA] px-3 py-1.5 text-xs font-medium text-[#211B16]"
                         >
-                          <div className="flex items-center justify-between gap-1">
-                            <span
-                              className="font-mono text-[9.5px] font-semibold tracking-[0.14em] uppercase"
-                              style={{ color: meta.linenColor }}
-                            >
-                              {meta.label}
-                            </span>
-                            <span className="inline-flex items-center gap-0.5 font-mono text-[10px] text-[#8F8274]">
-                              <Clock className="h-2.5 w-2.5" />
-                              {r.minutes}m
-                            </span>
-                          </div>
-                          <p className="mt-2 text-xs font-medium leading-snug text-[#211B16]">
-                            {r.title}
-                          </p>
-                        </div>
+                          <span
+                            className="h-1.5 w-1.5 shrink-0 rounded-full"
+                            style={{ backgroundColor: meta.linenColor }}
+                            aria-hidden="true"
+                          />
+                          {r.title}
+                          <span className="font-mono text-[10px] text-[#8F8274]">{r.minutes}m</span>
+                        </span>
                       )
                     })}
                   </div>
@@ -578,7 +551,7 @@ export default function LandingPage() {
       </section>
 
       {/* Archetype Progression Showcase */}
-      <section id="archetypes" className="py-20 sm:py-28">
+      <section id="archetypes" className="border-b border-[#E5DAC8] bg-[#FCF9F3] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-xl">
@@ -595,7 +568,10 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            className="mt-8 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            aria-label="Archetype journey — scroll to explore all six titles"
+          >
             {ARCHETYPES.map((stage, idx) => {
               const isActive = idx === activeArchetypeIdx
               return (
@@ -603,7 +579,7 @@ export default function LandingPage() {
                   key={stage.level}
                   type="button"
                   onClick={() => setActiveArchetypeIdx(idx)}
-                  className={`cursor-pointer text-left rounded-2xl border p-5 transition-all duration-200 ${
+                  className={`w-[240px] shrink-0 cursor-pointer snap-start text-left rounded-2xl border p-5 transition-all duration-200 sm:w-[260px] ${
                     isActive
                       ? 'border-[#211B16] bg-[#161412] text-[#F6F1E7] shadow-[0_18px_40px_-20px_rgba(22,20,18,0.55)] -translate-y-0.5'
                       : 'border-[#E4D9C7] bg-[#FCF9F3] text-[#211B16] hover:border-[#C85A32]/45'
@@ -645,7 +621,7 @@ export default function LandingPage() {
       </section>
 
       {/* Pricing & FAQ */}
-      <section id="pricing" className="border-b border-[#E5DAC8] bg-[#F6F1E7] py-20 sm:py-28">
+      <section id="pricing" className="border-b border-[#E5DAC8] bg-[#F6F1E7] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
             HONEST PRICING · NO SURPRISES
@@ -659,7 +635,7 @@ export default function LandingPage() {
             announce them clearly well before anything changes for existing accounts.
           </p>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-12">
+          <div className="mt-8 grid gap-6 lg:grid-cols-12">
             <div className="rounded-[26px] border border-[#211B16] bg-[#161412] p-7 text-[#F6F1E7] shadow-[0_24px_50px_-24px_rgba(22,20,18,0.55)] lg:col-span-5">
               <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#E8A252]">
                 Meridian Beta
@@ -723,8 +699,8 @@ export default function LandingPage() {
       </section>
 
       {/* Warm Closing Invitation */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-28">
-        <div className="mx-auto max-w-5xl overflow-hidden rounded-[32px] border border-[#E2D4BF] bg-[#EDE4D5] p-8 sm:p-14 text-center relative">
+      <section className="px-5 pt-14 pb-14 sm:px-8 sm:pt-20 sm:pb-20">
+        <div className="mx-auto max-w-5xl overflow-hidden rounded-[32px] border border-[#E2D4BF] bg-[#EDE4D5] p-7 sm:p-10 text-center relative">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[#C85A32]/15 blur-3xl"
