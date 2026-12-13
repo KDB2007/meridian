@@ -104,6 +104,8 @@ export default function LandingPage() {
     router.push(season ? `/onboarding?season=${season}` : '/onboarding')
   }
 
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+
   const hasSimulated = PILLAR_ORDER.some((id) => demoScores[id] !== INITIAL_DEMO_SCORES[id])
 
   return (
@@ -111,7 +113,7 @@ export default function LandingPage() {
       {/* Minimal Editorial Header */}
       <header className="sticky top-0 z-40 border-b border-[#E5DAC8]/80 bg-[#F6F1E7]/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 py-4 sm:px-8">
-          <BrandMark />
+          <BrandMark onClick={scrollToTop} />
 
           <nav className="hidden items-center gap-8 text-sm text-[#63574B] md:flex">
             <a href="#living-hex" className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#211B16]">
@@ -733,7 +735,7 @@ export default function LandingPage() {
 
       <footer className="border-t border-[#E5DAC8] py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-xs text-[#6E6154] sm:flex-row sm:px-8">
-          <BrandMark />
+          <BrandMark onClick={scrollToTop} />
           <p>Meridian · Built for warm, steady self-trust across all six pillars.</p>
           <nav className="flex items-center gap-5">
             <Link href="/privacy" className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#211B16]">

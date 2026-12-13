@@ -546,7 +546,7 @@ export default function OnboardingFlow() {
       <div className="min-h-screen bg-[#F6F1E7] text-[#211B16] paper-grain pb-16">
         <header className="border-b border-[#E5DAC8]/80 bg-[#F6F1E7]/85 backdrop-blur-md">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-            <BrandMark onClick={() => router.push('/')} />
+            <BrandMark onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -933,7 +933,10 @@ export default function OnboardingFlow() {
     <div className="min-h-screen bg-[#F6F1E7] text-[#211B16] paper-grain flex flex-col">
       <header className="sticky top-0 z-30 border-b border-[#E5DAC8]/80 bg-[#F6F1E7]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <BrandMark compact onClick={() => router.push('/')} />
+          <BrandMark
+            compact
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          />
 
           <div className="flex flex-1 max-w-md items-center gap-1.5">
             {Array.from({ length: TOTAL_QUESTIONS }, (_, i) => {
