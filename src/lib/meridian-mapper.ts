@@ -1,5 +1,7 @@
 import {
+  BADGE_CATALOG,
   PILLAR_ORDER,
+  evaluateBadgeIds,
   getArchetypeForScores,
   getLocalDateKey,
   getWeeklyQuestForPillar,
@@ -7,6 +9,7 @@ import {
 import { getPayloadClient } from './payload'
 import type {
   DailyRitual,
+  EarnedBadge,
   LoggedMoment,
   MoodId,
   MotivationId,
@@ -141,6 +144,64 @@ export function sanitizeWeeklyQuest(input: unknown, anchorPillar: PillarId): Wee
   }
 }
 
+const VALID_BADGE_IDS = new Set(BADGE_CATALOG.map((b) => b.id))
+
+export function sanitizeBadges(input: unknown): EarnedBadge[] {
+  if (!Array.isArray(input)) return []
+  const seen = new Set<string>()
+  const out: EarnedBadge[] = []
+  for (const item of input.slice(0, 64)) {
+    const b = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>
+    const badgeId = typeof b.badgeId === 'string' ? b.badgeId : ''
+    if (!badgeId || !VALID_BADGE_IDS.has(badgeId) || seen.has(badgeId)) continue
+    seen.add(badgeId)
+    out.push({
+      badgeId,
+      unlockedAt:
+        typeof b.unlockedAt === 'string' && b.unlockedAt ? b.unlockedAt : new Date().toISOString(),
+    })
+  }
+  return out
+}
+
+/**
+ * Evaluates badge eligibility for a user document and permanently grants
+ * any newly earned badges (server-side only; clients can never set
+ * badges — see the field access on Users.badges). Returns the profile
+ * (with badges merged in) and the badges granted by this call.
+ */
+export async function evaluateAndGrantBadges(userDoc: Record<string, unknown>): Promise<{
+  profile: UserProfile
+  newlyGranted: EarnedBadge[]
+}> {
+  const profile = payloadUserToProfile(userDoc)
+  const existing = sanitizeBadges(userDoc.badges)
+  const existingIds = new Set(existing.map((b) => b.badgeId))
+  const now = new Date().toISOString()
+  const newlyGranted = evaluateBadgeIds(profile)
+    .filter((id) => !existingIds.has(id))
+    .map((badgeId) => ({ badgeId, unlockedAt: now }))
+
+  profile.badges = existing
+  if (!newlyGranted.length) return { profile, newlyGranted }
+
+  try {
+    const payload = await getPayloadClient()
+    const badges = [...existing, ...newlyGranted]
+    await payload.update({
+      collection: 'users' as never,
+      id: userDoc.id as never,
+      overrideAccess: true,
+      data: { badges: badges.map((b) => ({ badgeId: b.badgeId, unlockedAt: b.unlockedAt })) } as never,
+    })
+    profile.badges = badges
+    return { profile, newlyGranted }
+  } catch (err) {
+    console.error('[badges] grant failed:', err)
+    return { profile, newlyGranted: [] }
+  }
+}
+
 /** Converts a Payload Users document into our frontend UserProfile shape */
 export function payloadUserToProfile(doc: Record<string, unknown>): UserProfile {
   const anchorPillar = pickEnum<PillarId>(doc.anchorPillar, VALID_PILLARS, 'discipline')
@@ -189,6 +250,9 @@ export function payloadUserToProfile(doc: Record<string, unknown>): UserProfile 
         ? doc.lastActiveDate
         : getLocalDateKey(),
     createdAt: typeof doc.createdAt === 'string' ? doc.createdAt : new Date().toISOString(),
+    // Badges are server-granted (see evaluateAndGrantBadges) and are
+    // intentionally NOT part of profileToPayloadData's allowlist.
+    badges: sanitizeBadges(doc.badges),
   }
 }
 

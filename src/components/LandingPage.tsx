@@ -17,6 +17,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import BrandMark from './BrandMark'
+import BadgeMedallion from './BadgeMedallion'
 import HexRadar from './HexRadar'
 import {
   ARCHETYPES,
@@ -25,6 +26,7 @@ import {
   PILLARS,
   SEASONS,
   compute90DayProjection,
+  BADGE_CATALOG,
 } from '@/data/meridianData'
 import { playHexChime, playSoftTap } from '@/utils/sound'
 import type { PillarId, PillarScores, SeasonId } from '@/types/meridian'
@@ -575,8 +577,8 @@ export default function LandingPage() {
               </h2>
             </div>
             <p className="max-w-sm text-sm text-[#63574B]">
-              No childish badges or noisy leaderboards—just six grounded archetypes that reflect
-              the steadiness of your living hex.
+              Quiet marks of becoming — six archetype medallions earned by your hex average, plus
+              small wins along the way. Once a mark is earned, it is yours forever.
             </p>
           </div>
 
@@ -601,6 +603,9 @@ export default function LandingPage() {
                     <span className={isActive ? 'text-[#2EE59D]' : 'text-[#8F8274]'}>
                       AVG {String(stage.minAverage).padStart(2, '0')}+
                     </span>
+                  </div>
+                  <div className="mt-4">
+                    <BadgeMedallion badgeId={BADGE_CATALOG[idx].id} earned={isActive} size="md" />
                   </div>
                   <p className="mt-3 font-mono text-sm font-semibold tracking-[0.14em] uppercase">
                     {stage.title}

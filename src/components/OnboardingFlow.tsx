@@ -25,6 +25,7 @@ import {
   VolumeX,
 } from 'lucide-react'
 import BrandMark from './BrandMark'
+import BadgeMedallion from './BadgeMedallion'
 import HexRadar from './HexRadar'
 import {
   FRICTION_OPTIONS,
@@ -41,6 +42,8 @@ import {
   getArchetypeForScores,
   getOnboardingWhisper,
   synthesizeMentorLetter,
+  evaluateBadgeIds,
+  getBadgeMeta,
 } from '@/data/meridianData'
 import { downloadBlueprintKeepsake } from '@/utils/exportBlueprint'
 import { playHexChime, playResonantChord, playSoftTap } from '@/utils/sound'
@@ -473,6 +476,7 @@ export default function OnboardingFlow() {
     const mentorLetter = synthesizeMentorLetter(answers)
     const previewRituals = buildPreviewRituals()
     const { current: archetype } = getArchetypeForScores(answers.baselineScores)
+    const earnedPreviewBadges = evaluateBadgeIds(createProfileFromOnboarding(answers))
     const anchorMeta = PILLARS[answers.anchorPillar]
     const projectedScores = compute90DayProjection(
       answers.baselineScores,
@@ -551,6 +555,21 @@ export default function OnboardingFlow() {
               </span>{' '}
               — {archetype.essence}
             </p>
+            {earnedPreviewBadges.length > 0 && (
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+                <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8F8274]">
+                  Your first marks
+                </span>
+                {earnedPreviewBadges.map((id) => (
+                  <span key={id} className="inline-flex items-center gap-2">
+                    <BadgeMedallion badgeId={id} earned size="sm" />
+                    <span className="font-mono text-[10px] font-semibold tracking-[0.14em] uppercase text-[#211B16]">
+                      {getBadgeMeta(id)?.title}
+                    </span>
+                  </span>
+                ))}
+              </div>
+            )}
           </motion.div>
 
           <div className="mt-10 grid gap-8 lg:grid-cols-12 items-start">

@@ -382,6 +382,16 @@ export interface User {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Earned permanently; evaluated server-side on signup, login rollover, and profile saves.
+   */
+  badges?:
+    | {
+        badgeId: string;
+        unlockedAt: string;
+        id?: string | null;
+      }[]
+    | null;
   createdBy?:
     | ({
         relationTo: 'admins';
@@ -881,6 +891,13 @@ export interface UsersSelect<T extends boolean = true> {
         pillar?: T;
         xp?: T;
         timeLabel?: T;
+        id?: T;
+      };
+  badges?:
+    | T
+    | {
+        badgeId?: T;
+        unlockedAt?: T;
         id?: T;
       };
   createdBy?: T;

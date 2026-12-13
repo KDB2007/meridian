@@ -294,6 +294,25 @@ export const Users: CollectionConfig = {
         { name: 'timeLabel', type: 'text' },
       ],
     },
+    {
+      // Permanent badge unlocks. Server-granted only (field access locked
+      // to Payload admins; the app writes via trusted server evaluation
+      // with overrideAccess). Clients can read their own badges.
+      name: 'badges',
+      type: 'array',
+      access: {
+        create: isPayloadAdminField,
+        update: isPayloadAdminField,
+      },
+      admin: {
+        position: 'sidebar',
+        description: 'Earned permanently; evaluated server-side on signup, login rollover, and profile saves.',
+      },
+      fields: [
+        { name: 'badgeId', type: 'text', required: true },
+        { name: 'unlockedAt', type: 'text', required: true },
+      ],
+    },
   ],
   timestamps: true,
 }

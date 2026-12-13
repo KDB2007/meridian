@@ -80,6 +80,12 @@ export interface ArchetypeStage {
   essence: string;
 }
 
+export interface EarnedBadge {
+  badgeId: string
+  /** ISO timestamp of when the badge was granted (server-assigned). */
+  unlockedAt: string
+}
+
 export interface UserProfile {
   id?: string | number;
   email?: string;
@@ -98,4 +104,6 @@ export interface UserProfile {
   mood: MoodId;
   lastActiveDate?: string;
   createdAt: string;
+  /** Permanently unlocked badges, oldest first. Server-granted only. */
+  badges?: EarnedBadge[];
 }

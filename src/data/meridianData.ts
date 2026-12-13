@@ -205,6 +205,105 @@ export function getArchetypeForScores(scores: PillarScores): {
   return { current, next, progressPct, pointsToNext };
 }
 
+/** Badge ids for the six archetype levels, in level order. */
+const ARCHETYPE_BADGE_IDS = ['starter', 'spark', 'steady', 'anchored', 'architect', 'luminary'];
+const ARCHETYPE_BADGE_ICONS = ['sprout', 'sparkles', 'waves', 'anchor', 'drafting-compass', 'sun'];
+
+export interface BadgeMeta {
+  id: string;
+  title: string;
+  essence: string;
+  description: string;
+  /** Key into the UI icon map in BadgeMedallion. */
+  icon: string;
+}
+
+/**
+ * The full badge catalog: six archetype medallions (one per title level)
+ * plus six behavior marks for early wins. Badges are permanent once
+ * earned — see evaluateBadgeIds + the server-side grant in the mapper.
+ */
+export const BADGE_CATALOG: BadgeMeta[] = [
+  ...ARCHETYPES.map((stage, i) => ({
+    id: ARCHETYPE_BADGE_IDS[i],
+    title: stage.title,
+    essence: stage.essence,
+    description: stage.description,
+    icon: ARCHETYPE_BADGE_ICONS[i],
+  })),
+  {
+    id: 'first-seal',
+    title: 'FIRST SEAL',
+    essence: 'Day one, kept',
+    description: 'Seal your first day with an honest evening reflection.',
+    icon: 'moon-star',
+  },
+  {
+    id: 'rhythm-7',
+    title: '7-DAY RHYTHM',
+    essence: 'A week of showing up',
+    description: 'Keep your rhythm alive for seven days — grace days count.',
+    icon: 'calendar-check',
+  },
+  {
+    id: 'first-quest',
+    title: 'FIRST QUEST',
+    essence: 'A promise, proven',
+    description: 'Complete your first weekly quest.',
+    icon: 'target',
+  },
+  {
+    id: 'deep-roots',
+    title: 'DEEP ROOTS',
+    essence: 'One pillar, grown strong',
+    description: 'Grow any single pillar to 70 or beyond.',
+    icon: 'tree-pine',
+  },
+  {
+    id: 'grace-return',
+    title: 'GRACE RETURN',
+    essence: 'Falling behind is human',
+    description: 'Miss a day, take a grace day, and come back anyway.',
+    icon: 'heart-handshake',
+  },
+  {
+    id: 'first-spark',
+    title: 'FIRST SPARK',
+    essence: 'An unplanned win',
+    description: 'Log your first unplanned win on the hex.',
+    icon: 'zap',
+  },
+];
+
+export function getBadgeMeta(id: string): BadgeMeta | undefined {
+  return BADGE_CATALOG.find((b) => b.id === id);
+}
+
+/**
+ * Which badge ids this profile currently qualifies for. Pure and
+ * deterministic; the server grants permanently (stored unlocks), so
+ * later score drops never revoke an earned badge.
+ */
+export function evaluateBadgeIds(
+  profile: Pick<
+    UserProfile,
+    'scores' | 'rhythmDays' | 'weekDots' | 'weeklyQuest' | 'loggedMoments' | 'dayClosed' | 'eveningReflection'
+  >,
+): string[] {
+  const ids: string[] = [];
+  const avg = getAverageScore(profile.scores);
+  ARCHETYPES.forEach((stage, i) => {
+    if (avg >= stage.minAverage) ids.push(ARCHETYPE_BADGE_IDS[i]);
+  });
+  if (profile.dayClosed || (profile.eveningReflection || '').trim()) ids.push('first-seal');
+  if ((profile.rhythmDays || 0) >= 7) ids.push('rhythm-7');
+  if (profile.weeklyQuest?.completed) ids.push('first-quest');
+  if (PILLAR_ORDER.some((p) => (profile.scores[p] ?? 0) >= 70)) ids.push('deep-roots');
+  if ((profile.weekDots || []).includes('grace')) ids.push('grace-return');
+  if ((profile.loggedMoments || []).length >= 1) ids.push('first-spark');
+  return ids;
+}
+
 export const SEASONS: {
   id: SeasonId;
   title: string;

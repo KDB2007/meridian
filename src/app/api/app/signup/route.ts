@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { createProfileFromOnboarding } from '@/data/meridianData'
 import { appAuth } from '@/lib/app-auth'
 import {
-  payloadUserToProfile,
+  evaluateAndGrantBadges,
   profileToPayloadData,
   recordActivityEvent,
   sanitizeRituals,
@@ -84,7 +84,10 @@ export async function POST(request: Request) {
     })
 
     const { user } = await appAuth.login(email, password)
-    const profile = payloadUserToProfile(user)
+    // Grant starting badges (archetype level from baseline scores, etc.).
+    const { profile, newlyGranted } = await evaluateAndGrantBadges(
+      user as unknown as Record<string, unknown>,
+    )
 
     await recordActivityEvent({
       eventType: 'account_created',
@@ -97,7 +100,7 @@ export async function POST(request: Request) {
       },
     })
 
-    return NextResponse.json({ ok: true, profile }, { status: 201 })
+    return NextResponse.json({ ok: true, profile, newBadges: newlyGranted }, { status: 201 })
   } catch (err) {
     console.error('[api/app/signup] signup failed:', err)
     const message = err instanceof Error ? err.message : ''

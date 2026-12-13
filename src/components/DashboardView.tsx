@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import {
   Check,
   Clock,
@@ -22,6 +22,7 @@ import {
   X,
 } from 'lucide-react'
 import BrandMark from './BrandMark'
+import BadgeMedallion from './BadgeMedallion'
 import HexRadar from './HexRadar'
 import {
   MOOD_WEATHER,
@@ -32,8 +33,11 @@ import {
   getLocalDateKey,
   getResonanceInfo,
   getWeeklyQuestForPillar,
+  BADGE_CATALOG,
+  getArchetypeForScores,
+  getBadgeMeta,
 } from '@/data/meridianData'
-import type { MoodId, PillarId, PillarScores, UserProfile } from '@/types/meridian'
+import type { EarnedBadge, MoodId, PillarId, PillarScores, UserProfile } from '@/types/meridian'
 import { downloadBlueprintKeepsake } from '@/utils/exportBlueprint'
 import { playHexChime, playResonantChord, playSoftTap } from '@/utils/sound'
 
@@ -70,6 +74,7 @@ export default function DashboardView() {
   const [hexVariant, setHexVariant] = useState<'obsidian' | 'linen'>('obsidian')
   const [pulseKey, setPulseKey] = useState(0)
   const [tab, setTab] = useState<'today' | 'reflect'>('today')
+  const [celebration, setCelebration] = useState<EarnedBadge[] | null>(null)
   const [greeting, setGreeting] = useState('Hello')
   const [reflection, setReflection] = useState('')
   const [addingRitual, setAddingRitual] = useState(false)
@@ -84,15 +89,30 @@ export default function DashboardView() {
     setGreeting(hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening')
   }, [])
 
+  // Auto-dismiss the badge celebration after a few seconds.
+  useEffect(() => {
+    if (!celebration) return
+    const t = window.setTimeout(() => setCelebration(null), 8000)
+    return () => window.clearTimeout(t)
+  }, [celebration])
+
   useEffect(() => {
     let cancelled = false
 
     fetch('/api/app/me')
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { authenticated?: boolean; profile?: UserProfile } | null) => {
-        if (cancelled) return
-        if (data?.authenticated && data.profile) {
-          setProfile(data.profile)
+      .then(
+        (
+          data: {
+            authenticated?: boolean
+            profile?: UserProfile
+            newBadges?: EarnedBadge[]
+          } | null,
+        ) => {
+          if (cancelled) return
+          if (data?.authenticated && data.profile) {
+            setProfile(data.profile)
+            if (data.newBadges?.length) setCelebration(data.newBadges)
           setSelectedPillar(data.profile.answers.anchorPillar)
           setReflection(data.profile.eveningReflection ?? '')
           setLoading(false)
@@ -134,7 +154,7 @@ export default function DashboardView() {
         body: JSON.stringify({ profile: next, ...(event ? { activityEvent: event } : {}) }),
       })
       const data = (await res.json().catch(() => null)) as
-        | { ok?: boolean; profile?: UserProfile; error?: string }
+        | { ok?: boolean; profile?: UserProfile; error?: string; newBadges?: EarnedBadge[] }
         | null
 
       if (!res.ok) {
@@ -143,6 +163,10 @@ export default function DashboardView() {
       }
       if (data?.profile) {
         setProfile(data.profile)
+      }
+      if (data?.newBadges?.length) {
+        setCelebration(data.newBadges)
+        playResonantChord(soundEnabled)
       }
       return true
     } catch {
@@ -370,6 +394,8 @@ export default function DashboardView() {
     profile.answers.pace,
   )
   const selectedMeta = PILLARS[selectedPillar]
+  const archetypeInfo = getArchetypeForScores(profile.scores)
+  const earnedBadgeMap = new Map((profile.badges ?? []).map((b) => [b.badgeId, b]))
   const quest = profile.weeklyQuest
   const focusRitual = profile.rituals.find((r) => r.id === focusId) ?? null
   const greetingIcon =
@@ -385,6 +411,51 @@ export default function DashboardView() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_80%_0%,#F7DFC9_0%,rgba(247,223,201,0.45)_38%,rgba(246,241,231,0)_65%)]"
       />
+
+      <AnimatePresence>
+        {celebration && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#161412]/55 p-5 backdrop-blur-sm"
+            onClick={() => setCelebration(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.98 }}
+              transition={{ duration: 0.35 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-sm rounded-[28px] border border-[#E4D8C6] bg-[#FCF9F3] p-7 text-center shadow-[0_30px_70px_-25px_rgba(22,20,18,0.6)]"
+            >
+              <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C85A32]">
+                {celebration.length > 1 ? 'New marks earned' : 'New mark earned'}
+              </p>
+              <div className="mt-4 flex items-start justify-center gap-4">
+                {celebration.map((b) => (
+                  <div key={b.badgeId} className="flex flex-col items-center gap-2">
+                    <BadgeMedallion badgeId={b.badgeId} earned size="lg" />
+                    <span className="font-mono text-[10px] font-semibold tracking-[0.14em] uppercase text-[#211B16]">
+                      {getBadgeMeta(b.badgeId)?.title}
+                    </span>
+                    <span className="max-w-[130px] font-serif text-xs italic text-[#63574B]">
+                      {getBadgeMeta(b.badgeId)?.essence}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => setCelebration(null)}
+                className="mt-6 cursor-pointer rounded-full bg-[#211B16] px-6 py-2.5 text-sm font-medium text-[#F6F1E7] transition-colors hover:bg-[#C85A32]"
+              >
+                Keep going
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <header className="sticky top-0 z-40 border-b border-[#E8DDCD] bg-[#F6F1E7]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8">
@@ -636,6 +707,64 @@ export default function DashboardView() {
                   </div>
                 </div>
               )}
+            </div>
+
+            <div className="mt-6 rounded-[26px] border border-[#E7DCCB] bg-[#FCF9F3] p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#8F8274]">
+                  Your Marks
+                </p>
+                <p className="font-mono text-[10px] text-[#B3A695]">
+                  {earnedBadgeMap.size} of {BADGE_CATALOG.length} earned · kept forever
+                </p>
+              </div>
+
+              <div className="mt-4 grid grid-cols-4 gap-x-2 gap-y-4">
+                {BADGE_CATALOG.map((meta) => {
+                  const earned = earnedBadgeMap.get(meta.id)
+                  return (
+                    <div key={meta.id} className="flex flex-col items-center gap-1.5 text-center">
+                      <BadgeMedallion badgeId={meta.id} earned={Boolean(earned)} size="sm" />
+                      <span className="font-mono text-[8.5px] leading-tight tracking-[0.12em] uppercase text-[#8F8274]">
+                        {meta.title}
+                      </span>
+                      {earned ? (
+                        <span className="text-[9px] leading-none text-[#B3A695]">
+                          {new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(
+                            new Date(earned.unlockedAt),
+                          )}
+                        </span>
+                      ) : (
+                        <span className="px-0.5 text-[9px] leading-tight text-[#B3A695]">{meta.essence}</span>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+
+              <div className="mt-4 border-t border-[#EFE7DA] pt-3.5">
+                {archetypeInfo.next ? (
+                  <>
+                    <p className="text-xs text-[#63574B]">
+                      Next title:{' '}
+                      <span className="font-medium text-[#211B16]">{archetypeInfo.next.title}</span> —{' '}
+                      {archetypeInfo.pointsToNext} avg pts to go
+                    </p>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#EFE7DA]">
+                      <div
+                        className="h-full rounded-full bg-[#C85A32] transition-[width] duration-500"
+                        style={{ width: `${archetypeInfo.progressPct}%` }}
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <p className="text-xs text-[#63574B]">
+                    Highest title reached —{' '}
+                    <span className="font-medium text-[#211B16]">{archetypeInfo.current.title}</span>. Every mark
+                    from here is a bonus.
+                  </p>
+                )}
+              </div>
             </div>
           </div>
 

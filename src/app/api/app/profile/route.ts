@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { PILLAR_ORDER, getArchetypeForScores, getLocalDateKey } from '@/data/meridianData'
 import { appAuth } from '@/lib/app-auth'
 import {
+  evaluateAndGrantBadges,
   payloadUserToProfile,
   profileToPayloadData,
   recordActivityEvent,
@@ -113,7 +114,11 @@ export async function PATCH(request: Request) {
       })
     }
 
-    return NextResponse.json({ ok: true, profile: savedProfile })
+    // Server-side badge evaluation (clients can never set badges).
+    const granted = await evaluateAndGrantBadges(updated as unknown as Record<string, unknown>)
+    savedProfile.badges = granted.profile.badges
+
+    return NextResponse.json({ ok: true, profile: savedProfile, newBadges: granted.newlyGranted })
   } catch {
     return NextResponse.json(
       { error: 'Could not save your changes right now.' },

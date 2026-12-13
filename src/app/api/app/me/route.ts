@@ -1,13 +1,17 @@
 import { NextResponse } from 'next/server'
 import { appAuth } from '@/lib/app-auth'
-import { payloadUserToProfile } from '@/lib/meridian-mapper'
+import { evaluateAndGrantBadges } from '@/lib/meridian-mapper'
 
 export async function GET() {
   const user = await appAuth.getCurrentUser()
   if (!user) {
     return NextResponse.json({ authenticated: false, user: null })
   }
-  const profile = payloadUserToProfile(user)
+  // Grant any newly earned badges (e.g. from the login-day rollover) so
+  // the dashboard can celebrate them on load. Idempotent.
+  const { profile, newlyGranted } = await evaluateAndGrantBadges(
+    user as unknown as Record<string, unknown>,
+  )
   return NextResponse.json({
     authenticated: true,
     user: {
@@ -18,5 +22,6 @@ export async function GET() {
       membershipStatus: profile.membershipStatus,
     },
     profile,
+    newBadges: newlyGranted,
   })
 }
