@@ -75,11 +75,11 @@ export default function ResetPasswordPage() {
 
       <main className="mx-auto flex w-full max-w-md flex-1 items-center px-5 py-12 sm:px-8">
         <div className="w-full rounded-[30px] border border-[#E4D8C6] bg-[#FCF9F3] p-7 shadow-[0_22px_50px_-28px_rgba(33,27,22,0.22)] sm:p-9">
-          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C85A32]">
+          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#A94723]">
             CHOOSE A NEW PASSWORD
           </p>
           <h1 className="mt-2.5 font-serif text-3xl font-normal text-[#211B16]">
-            A fresh start for your <em className="italic text-[#C85A32]">sanctuary.</em>
+            A fresh start for your <em className="italic text-[#A94723]">sanctuary.</em>
           </h1>
 
           {!token ? (
@@ -92,7 +92,7 @@ export default function ResetPasswordPage() {
               </div>
               <Link
                 href="/forgot-password"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#211B16] px-6 py-3.5 text-sm font-medium text-[#FCF9F3] transition-colors hover:bg-[#C85A32]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#211B16] px-6 py-3.5 text-sm font-medium text-[#FCF9F3] transition-colors hover:bg-[#A94723]"
               >
                 Request a new reset link
                 <ArrowRight className="h-4 w-4" />
@@ -110,7 +110,7 @@ export default function ResetPasswordPage() {
               <div>
                 <label
                   htmlFor="reset-password"
-                  className="block font-mono text-[10px] tracking-[0.16em] uppercase text-[#7A6D60]"
+                  className="block font-mono text-[10px] tracking-[0.16em] uppercase text-[#6E6154]"
                 >
                   New Password
                 </label>
@@ -131,7 +131,7 @@ export default function ResetPasswordPage() {
                     onClick={() => setShowPassword((s) => !s)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                     aria-pressed={showPassword}
-                    className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 text-[#8F8274] hover:text-[#211B16]"
+                    className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 text-[#6E6154] hover:text-[#211B16]"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -141,7 +141,7 @@ export default function ResetPasswordPage() {
               <div>
                 <label
                   htmlFor="reset-confirm"
-                  className="block font-mono text-[10px] tracking-[0.16em] uppercase text-[#7A6D60]"
+                  className="block font-mono text-[10px] tracking-[0.16em] uppercase text-[#6E6154]"
                 >
                   Confirm New Password
                 </label>
@@ -172,7 +172,7 @@ export default function ResetPasswordPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#211B16] px-6 py-3.5 text-sm font-medium text-[#FCF9F3] shadow-sm transition-colors hover:bg-[#C85A32] disabled:opacity-60"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#211B16] px-6 py-3.5 text-sm font-medium text-[#FCF9F3] shadow-sm transition-colors hover:bg-[#A94723] disabled:opacity-60"
               >
                 {submitting ? 'Updating your password...' : 'Set new password'}
                 <ArrowRight className="h-4 w-4" />

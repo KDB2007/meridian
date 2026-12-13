@@ -15,10 +15,10 @@ export default function BrandMark({ compact = false, onClick }: BrandMarkProps) 
       </span>
       {!compact && (
         <span className="flex flex-col leading-none text-left">
-          <span className="font-serif text-[1.2rem] font-medium tracking-tight text-[#211B16]">
+          <span className="font-serif text-[1.05rem] font-medium tracking-tight text-[#211B16] min-[420px]:text-[1.2rem]">
             Meridian
           </span>
-          <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-[#8F8274] mt-0.5">
+          <span className="hidden min-[420px]:block font-mono text-[9px] tracking-[0.2em] uppercase text-[#6E6154] mt-0.5">
             Living Map
           </span>
         </span>

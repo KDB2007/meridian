@@ -58,11 +58,11 @@ export default function ForgotPasswordPage() {
 
       <main className="mx-auto flex w-full max-w-md flex-1 items-center px-5 py-12 sm:px-8">
         <div className="w-full rounded-[30px] border border-[#E4D8C6] bg-[#FCF9F3] p-7 shadow-[0_22px_50px_-28px_rgba(33,27,22,0.22)] sm:p-9">
-          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C85A32]">
+          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#A94723]">
             FORGOT YOUR PASSWORD?
           </p>
           <h1 className="mt-2.5 font-serif text-3xl font-normal text-[#211B16]">
-            We&apos;ll help you <em className="italic text-[#C85A32]">back in.</em>
+            We&apos;ll help you <em className="italic text-[#A94723]">back in.</em>
           </h1>
 
           {submitted ? (
@@ -76,7 +76,7 @@ export default function ForgotPasswordPage() {
               </div>
               <Link
                 href="/login"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#211B16] px-6 py-3.5 text-sm font-medium text-[#FCF9F3] transition-colors hover:bg-[#C85A32]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#211B16] px-6 py-3.5 text-sm font-medium text-[#FCF9F3] transition-colors hover:bg-[#A94723]"
               >
                 Return to sign in
                 <ArrowRight className="h-4 w-4" />
@@ -91,7 +91,7 @@ export default function ForgotPasswordPage() {
               <div>
                 <label
                   htmlFor="forgot-email"
-                  className="block font-mono text-[10px] tracking-[0.16em] uppercase text-[#7A6D60]"
+                  className="block font-mono text-[10px] tracking-[0.16em] uppercase text-[#6E6154]"
                 >
                   Email Address
                 </label>
@@ -122,7 +122,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#211B16] px-6 py-3.5 text-sm font-medium text-[#FCF9F3] shadow-sm transition-colors hover:bg-[#C85A32] disabled:opacity-60"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#211B16] px-6 py-3.5 text-sm font-medium text-[#FCF9F3] shadow-sm transition-colors hover:bg-[#A94723] disabled:opacity-60"
               >
                 {submitting ? 'Sending your reset link...' : 'Send reset link'}
                 <ArrowRight className="h-4 w-4" />

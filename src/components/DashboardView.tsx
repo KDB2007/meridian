@@ -400,9 +400,9 @@ export default function DashboardView() {
   const focusRitual = profile.rituals.find((r) => r.id === focusId) ?? null
   const greetingIcon =
     greeting === 'Good evening' ? (
-      <Flame className="h-3 w-3 text-[#C85A32]" />
+      <Flame className="h-3 w-3 text-[#A94723]" />
     ) : (
-      <Sun className="h-3 w-3 text-[#C85A32]" />
+      <Sun className="h-3 w-3 text-[#A94723]" />
     )
 
   return (
@@ -429,7 +429,7 @@ export default function DashboardView() {
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-sm rounded-[28px] border border-[#E4D8C6] bg-[#FCF9F3] p-7 text-center shadow-[0_30px_70px_-25px_rgba(22,20,18,0.6)]"
             >
-              <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C85A32]">
+              <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#A94723]">
                 {celebration.length > 1 ? 'New marks earned' : 'New mark earned'}
               </p>
               <div className="mt-4 flex items-start justify-center gap-4">
@@ -448,7 +448,7 @@ export default function DashboardView() {
               <button
                 type="button"
                 onClick={() => setCelebration(null)}
-                className="mt-6 cursor-pointer rounded-full bg-[#211B16] px-6 py-2.5 text-sm font-medium text-[#F6F1E7] transition-colors hover:bg-[#C85A32]"
+                className="mt-6 cursor-pointer rounded-full bg-[#211B16] px-6 py-2.5 text-sm font-medium text-[#F6F1E7] transition-colors hover:bg-[#A94723]"
               >
                 Keep going
               </button>
@@ -470,7 +470,7 @@ export default function DashboardView() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="hidden items-center gap-1.5 rounded-full border border-[#E4D8C6] bg-[#FCF9F3] px-3 py-1.5 font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#7A6D60] sm:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-full border border-[#E4D8C6] bg-[#FCF9F3] px-3 py-1.5 font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#6E6154] sm:inline-flex">
               {greetingIcon}
               {greeting === 'Good evening' ? 'Quiet dusk' : 'Warm sun'}
             </span>
@@ -480,13 +480,13 @@ export default function DashboardView() {
               onClick={() => setSoundEnabled((s) => !s)}
               aria-pressed={soundEnabled}
               aria-label={soundEnabled ? 'Mute studio audio' : 'Turn studio audio on'}
-              className="cursor-pointer flex h-8 w-8 items-center justify-center rounded-full border border-[#E4D8C6] bg-[#FCF9F3] text-[#7A6D60] transition-colors hover:border-[#C85A32] hover:text-[#C85A32]"
+              className="cursor-pointer flex h-8 w-8 items-center justify-center rounded-full border border-[#E4D8C6] bg-[#FCF9F3] text-[#6E6154] transition-colors hover:border-[#C85A32] hover:text-[#A94723]"
             >
               {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
             </button>
 
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E4D8C6] bg-[#FCF9F3] px-3 py-1.5 text-[11px] font-medium text-[#4E4338]">
-              <Flame className="h-3 w-3 text-[#C85A32]" />
+              <Flame className="h-3 w-3 text-[#A94723]" />
               {profile.rhythmDays} {profile.rhythmDays === 1 ? 'day' : 'days'} in rhythm
             </span>
 
@@ -499,7 +499,7 @@ export default function DashboardView() {
 
             <Link
               href="/"
-              className="px-1 text-[11px] font-medium text-[#7A6D60] transition-colors hover:text-[#211B16]"
+              className="px-1 text-[11px] font-medium text-[#6E6154] transition-colors hover:text-[#211B16]"
             >
               Home
             </Link>
@@ -508,7 +508,7 @@ export default function DashboardView() {
               type="button"
               onClick={() => void signOut()}
               aria-label="Sign out"
-              className="cursor-pointer flex h-8 w-8 items-center justify-center rounded-full border border-[#E4D8C6] bg-[#FCF9F3] text-[#7A6D60] transition-colors hover:border-[#C85A32] hover:text-[#C85A32]"
+              className="cursor-pointer flex h-8 w-8 items-center justify-center rounded-full border border-[#E4D8C6] bg-[#FCF9F3] text-[#6E6154] transition-colors hover:border-[#C85A32] hover:text-[#A94723]"
             >
               <LogOut className="h-3.5 w-3.5" />
             </button>
@@ -524,7 +524,7 @@ export default function DashboardView() {
             transition={{ duration: 0.45 }}
           >
             <h1 className="font-serif text-[2.4rem] leading-[1.05] font-normal tracking-[-0.02em] text-[#211B16] sm:text-[3.05rem]">
-              {greeting}, <em className="italic text-[#C85A32]">{firstName}.</em>
+              {greeting}, <em className="italic text-[#A94723]">{firstName}.</em>
             </h1>
             <p className="mt-3 text-[13.5px] text-[#63574B]">
               {keptCount} of {profile.rituals.length} gentle rituals kept today.
@@ -539,10 +539,10 @@ export default function DashboardView() {
             className="rounded-2xl border border-[#E7DCCB] bg-[#FCF9F3]/95 px-4 py-3.5 shadow-[0_14px_30px_-24px_rgba(33,27,22,0.45)] lg:min-w-[322px]"
           >
             <div className="flex items-center justify-between gap-4">
-              <span className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#8F8274]">
+              <span className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#6E6154]">
                 7-Day Rhythm
               </span>
-              <span className="text-[10px] text-[#B3A695]">Grace days never reset</span>
+              <span className="text-[10px] text-[#756552]">Grace days never reset</span>
             </div>
             <div className="mt-2.5 flex items-center gap-2">
               {profile.weekDots.map((dot, index) => {
@@ -562,7 +562,7 @@ export default function DashboardView() {
                     <span
                       key={`${dot}-${index}`}
                       title="Today"
-                      className="flex h-[26px] w-[26px] items-center justify-center rounded-full border-[1.5px] border-[#C85A32] font-mono text-[10px] text-[#C85A32]"
+                      className="flex h-[26px] w-[26px] items-center justify-center rounded-full border-[1.5px] border-[#C85A32] font-mono text-[10px] text-[#A94723]"
                     >
                       T
                     </span>
@@ -575,7 +575,7 @@ export default function DashboardView() {
                       title="Grace day"
                       className="flex h-[26px] w-[26px] items-center justify-center rounded-full border border-dashed border-[#C85A32]/45"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#C85A32]/60" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#A94723]/60" />
                     </span>
                   )
                 }
@@ -610,7 +610,7 @@ export default function DashboardView() {
             />
 
             <div className="mt-3 flex items-center gap-3 rounded-2xl border border-[#E7DCCB] bg-[#FCF9F3] px-4 py-2.5">
-              <span className="whitespace-nowrap font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#8F8274]">
+              <span className="whitespace-nowrap font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#6E6154]">
                 Whole-Life Resonance
               </span>
               <div className="h-1.5 min-w-10 flex-1 overflow-hidden rounded-full bg-[#EFE7DA]">
@@ -626,7 +626,7 @@ export default function DashboardView() {
               <button
                 type="button"
                 onClick={openKeepsake}
-                className="cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E4D8C6] px-2.5 py-1 font-mono text-[9.5px] tracking-[0.14em] uppercase text-[#63574B] transition-colors hover:border-[#C85A32] hover:text-[#C85A32]"
+                className="cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E4D8C6] px-2.5 py-1 font-mono text-[9.5px] tracking-[0.14em] uppercase text-[#63574B] transition-colors hover:border-[#C85A32] hover:text-[#A94723]"
               >
                 <Download className="h-3 w-3" />
                 Keepsake
@@ -637,10 +637,10 @@ export default function DashboardView() {
 
             <div className="mt-6 rounded-[26px] border border-[#E7DCCB] bg-[#FCF9F3] p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#8F8274]">
+                <p className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#6E6154]">
                   Your Marks
                 </p>
-                <p className="font-mono text-[10px] text-[#B3A695]">
+                <p className="font-mono text-[10px] text-[#756552]">
                   {earnedBadgeMap.size} of {BADGE_CATALOG.length} earned · kept forever
                 </p>
               </div>
@@ -651,17 +651,17 @@ export default function DashboardView() {
                   return (
                     <div key={meta.id} className="flex flex-col items-center gap-1.5 text-center">
                       <BadgeMedallion badgeId={meta.id} earned={Boolean(earned)} size="sm" />
-                      <span className="font-mono text-[8.5px] leading-tight tracking-[0.12em] uppercase text-[#8F8274]">
+                      <span className="font-mono text-[8.5px] leading-tight tracking-[0.12em] uppercase text-[#6E6154]">
                         {meta.title}
                       </span>
                       {earned ? (
-                        <span className="text-[9px] leading-none text-[#B3A695]">
+                        <span className="text-[9px] leading-none text-[#756552]">
                           {new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(
                             new Date(earned.unlockedAt),
                           )}
                         </span>
                       ) : (
-                        <span className="px-0.5 text-[9px] leading-tight text-[#B3A695]">{meta.essence}</span>
+                        <span className="px-0.5 text-[9px] leading-tight text-[#756552]">{meta.essence}</span>
                       )}
                     </div>
                   )
@@ -678,7 +678,7 @@ export default function DashboardView() {
                     </p>
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#EFE7DA]">
                       <div
-                        className="h-full rounded-full bg-[#C85A32] transition-[width] duration-500"
+                        className="h-full rounded-full bg-[#A94723] transition-[width] duration-500"
                         style={{ width: `${archetypeInfo.progressPct}%` }}
                       />
                     </div>
@@ -707,10 +707,10 @@ export default function DashboardView() {
                         setSelectedPillar(pillar)
                       }}
                       aria-pressed={isActive}
-                      className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[9.5px] tracking-[0.12em] uppercase transition-colors ${
+                      className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors ${
                         isActive
                           ? 'border-[#211B16] bg-[#211B16] text-[#F6F1E7]'
-                          : 'border-[#E4D8C6] bg-[#FCF9F3] text-[#7A6D60] hover:border-[#C85A32]'
+                          : 'border-[#E4D8C6] bg-[#FCF9F3] text-[#6E6154] hover:border-[#C85A32]'
                       }`}
                     >
                       <span
@@ -728,7 +728,7 @@ export default function DashboardView() {
               </p>
 
               <div className="mt-4 border-t border-[#EFE7DA] pt-4">
-                <p className="font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#8F8274]">
+                <p className="font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#6E6154]">
                   Log an unplanned {selectedMeta.shortLabel} win
                 </p>
                 <div className="mt-2.5 space-y-2">
@@ -740,7 +740,7 @@ export default function DashboardView() {
                       className="cursor-pointer flex w-full items-center justify-between gap-3 rounded-xl border border-[#EADDCA] bg-[#FFFDF9] px-3 py-2 text-left text-[12.5px] text-[#3B3128] transition-colors hover:border-[#C85A32] hover:bg-[#FDF6EF]"
                     >
                       <span className="truncate">{win.title}</span>
-                      <span className="shrink-0 font-mono text-[10.5px] text-[#C85A32]">
+                      <span className="shrink-0 font-mono text-[10.5px] text-[#A94723]">
                         +{String(win.xp).padStart(2, '0')}
                       </span>
                     </button>
@@ -750,17 +750,17 @@ export default function DashboardView() {
 
               {profile.loggedMoments.length > 0 && (
                 <div className="mt-4 border-t border-[#EFE7DA] pt-3">
-                  <p className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#B3A695]">
+                  <p className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#756552]">
                     Logged today
                   </p>
                   <div className="mt-1.5 space-y-1">
                     {profile.loggedMoments.slice(0, 4).map((moment) => (
                       <div
                         key={moment.id}
-                        className="flex items-center justify-between gap-3 text-[11px] text-[#7A6D60]"
+                        className="flex items-center justify-between gap-3 text-[11px] text-[#6E6154]"
                       >
                         <span className="truncate">{moment.title}</span>
-                        <span className="shrink-0 font-mono text-[9.5px] text-[#B3A695]">
+                        <span className="shrink-0 font-mono text-[9.5px] text-[#756552]">
                           {moment.timeLabel} · +{moment.xp}
                         </span>
                       </div>
@@ -779,10 +779,10 @@ export default function DashboardView() {
                   type="button"
                   onClick={() => setTab('today')}
                   aria-pressed={tab === 'today'}
-                  className={`cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors ${
+                  className={`inline-flex min-h-[40px] cursor-pointer items-center rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors ${
                     tab === 'today'
                       ? 'bg-[#211B16] font-semibold text-[#F6F1E7]'
-                      : 'text-[#7A6D60] hover:text-[#211B16]'
+                      : 'text-[#6E6154] hover:text-[#211B16]'
                   }`}
                 >
                   Today {keptCount}/{profile.rituals.length}
@@ -791,19 +791,19 @@ export default function DashboardView() {
                   type="button"
                   onClick={() => setTab('reflect')}
                   aria-pressed={tab === 'reflect'}
-                  className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors ${
+                  className={`inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors ${
                     tab === 'reflect'
                       ? 'bg-[#211B16] font-semibold text-[#F6F1E7]'
-                      : 'text-[#7A6D60] hover:text-[#211B16]'
+                      : 'text-[#6E6154] hover:text-[#211B16]'
                   }`}
                 >
                   Reflect
                   {!profile.dayClosed && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#C85A32]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#A94723]" />
                   )}
                 </button>
               </div>
-              <span className="hidden font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#B3A695] sm:block">
+              <span className="hidden font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#756552] sm:block">
                 Action &amp; Focus Desk
               </span>
             </div>
@@ -821,7 +821,7 @@ export default function DashboardView() {
               <div className="mt-3 rounded-[28px] border border-[#E7DCCB] bg-[#FCF9F3] p-5 shadow-[0_22px_48px_-34px_rgba(33,27,22,0.4)] sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#C85A32]">
+                    <p className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#A94723]">
                       Today&apos;s Rituals · Tap to expand your hex
                     </p>
                     <h2 className="mt-1.5 font-serif text-[1.55rem] leading-snug font-normal text-[#211B16]">
@@ -833,7 +833,7 @@ export default function DashboardView() {
                   <button
                     type="button"
                     onClick={() => setAddingRitual((v) => !v)}
-                    className="cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-[#E4D8C6] bg-[#FCF9F3] px-3 py-1.5 text-[11px] font-medium text-[#4E4338] transition-colors hover:border-[#C85A32] hover:text-[#211B16]"
+                    className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-[#E4D8C6] bg-[#FCF9F3] px-3 py-1.5 text-[11px] font-medium text-[#4E4338] transition-colors hover:border-[#A94723] hover:text-[#211B16]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Add ritual
@@ -849,7 +849,7 @@ export default function DashboardView() {
                   aria-label="Rituals kept today"
                 >
                   <div
-                    className="h-full rounded-full bg-[#C85A32] transition-[width] duration-500"
+                    className="h-full rounded-full bg-[#A94723] transition-[width] duration-500"
                     style={{
                       width: `${profile.rituals.length ? (keptCount / profile.rituals.length) * 100 : 0}%`,
                     }}
@@ -860,7 +860,7 @@ export default function DashboardView() {
                   <div className="mt-4 rounded-2xl border border-dashed border-[#D9CAB4] bg-[#FFFDF9] p-3">
                     <label
                       htmlFor="new-ritual"
-                      className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#8F8274]"
+                      className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6154]"
                     >
                       Your own small promise
                     </label>
@@ -887,7 +887,7 @@ export default function DashboardView() {
                       <button
                         type="button"
                         onClick={addRitual}
-                        className="cursor-pointer rounded-xl bg-[#211B16] px-3.5 py-2 text-[11px] font-medium text-[#F6F1E7] transition-colors hover:bg-[#C85A32]"
+                        className="cursor-pointer rounded-xl bg-[#211B16] px-3.5 py-2 text-[11px] font-medium text-[#F6F1E7] transition-colors hover:bg-[#A94723]"
                       >
                         Add
                       </button>
@@ -919,7 +919,7 @@ export default function DashboardView() {
                             }
                             className={`cursor-pointer mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors ${
                               ritual.completed
-                                ? 'border-[#C85A32] bg-[#C85A32] text-[#FCF9F3]'
+                                ? 'border-[#C85A32] bg-[#A94723] text-[#FCF9F3]'
                                 : 'border-[#D6C8B4] bg-[#FCF9F3] text-transparent hover:border-[#C85A32]'
                             }`}
                           >
@@ -944,30 +944,30 @@ export default function DashboardView() {
                               >
                                 {meta.label} · +{String(ritual.xp).padStart(2, '0')}
                               </span>
-                              <span className="inline-flex items-center gap-1 font-mono text-[9.5px] text-[#A79A88]">
+                              <span className="inline-flex items-center gap-1 font-mono text-[9.5px] text-[#756552]">
                                 <Clock className="h-2.5 w-2.5" />
                                 {ritual.minutes}m
                               </span>
                               {ritual.completed && (
-                                <span className="rounded-full bg-[#C85A32] px-2 py-0.5 font-mono text-[9px] font-semibold tracking-[0.12em] uppercase text-[#FCF9F3]">
+                                <span className="rounded-full bg-[#A94723] px-2 py-0.5 font-mono text-[9px] font-semibold tracking-[0.12em] uppercase text-[#FCF9F3]">
                                   Kept
                                 </span>
                               )}
                               {ritual.isCustom && (
-                                <span className="font-mono text-[9px] tracking-[0.12em] uppercase text-[#B3A695]">
+                                <span className="font-mono text-[9px] tracking-[0.12em] uppercase text-[#756552]">
                                   Yours
                                 </span>
                               )}
                             </span>
                             <span
                               className={`mt-1.5 block text-[14.5px] font-medium leading-snug ${
-                                ritual.completed ? 'text-[#8F8274]' : 'text-[#211B16]'
+                                ritual.completed ? 'text-[#6E6154]' : 'text-[#211B16]'
                               }`}
                             >
                               {ritual.title}
                             </span>
                             {ritual.subtitle && (
-                              <span className="mt-1 block text-[12.5px] leading-relaxed text-[#7A6D60]">
+                              <span className="mt-1 block text-[12.5px] leading-relaxed text-[#6E6154]">
                                 {ritual.subtitle}
                               </span>
                             )}
@@ -978,7 +978,7 @@ export default function DashboardView() {
                               <button
                                 type="button"
                                 onClick={() => startFocus(ritual.id)}
-                                className="cursor-pointer inline-flex items-center gap-1 rounded-full border border-[#E4D8C6] bg-[#FCF9F3] px-2.5 py-1 font-mono text-[9px] tracking-[0.12em] uppercase text-[#63574B] transition-colors hover:border-[#C85A32] hover:text-[#C85A32]"
+                                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-full border border-[#E4D8C6] bg-[#FCF9F3] px-3 py-1 font-mono text-[10px] tracking-[0.12em] uppercase text-[#63574B] transition-colors hover:border-[#A94723] hover:text-[#A94723]"
                               >
                                 <Play className="h-2.5 w-2.5" />
                                 Focus
@@ -987,7 +987,7 @@ export default function DashboardView() {
                                 type="button"
                                 onClick={() => swapRitual(ritual.id)}
                                 aria-label={`Swap ${ritual.title} for a lighter option`}
-                                className="cursor-pointer flex h-7 w-7 items-center justify-center rounded-full border border-[#E4D8C6] text-[#A79A88] transition-colors hover:border-[#C85A32] hover:text-[#C85A32]"
+                                className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-[#E4D8C6] text-[#756552] transition-colors hover:border-[#C85A32] hover:text-[#A94723]"
                               >
                                 <RotateCcw className="h-3 w-3" />
                               </button>
@@ -1001,7 +1001,7 @@ export default function DashboardView() {
               </div>
             ) : (
               <div className="mt-3 rounded-[28px] border border-[#E7DCCB] bg-[#FCF9F3] p-5 shadow-[0_22px_48px_-34px_rgba(33,27,22,0.4)] sm:p-6">
-                <p className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#C85A32]">
+                <p className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#A94723]">
                   Evening Reflect
                 </p>
                 <h2 className="mt-1.5 font-serif text-[1.55rem] leading-snug font-normal text-[#211B16]">
@@ -1015,7 +1015,7 @@ export default function DashboardView() {
                       type="button"
                       onClick={() => chooseMood(mood)}
                       aria-pressed={profile.mood === mood}
-                      className={`cursor-pointer rounded-full border px-3 py-1.5 text-[11.5px] transition-colors ${
+                      className={`inline-flex min-h-[36px] cursor-pointer items-center rounded-full border px-3 py-1.5 text-[11.5px] transition-colors ${
                         profile.mood === mood
                           ? 'border-[#C85A32] bg-[#FBE9E2] text-[#A94723]'
                           : 'border-[#E4D8C6] bg-[#FCF9F3] text-[#4E4338] hover:border-[#C85A32]'
@@ -1032,7 +1032,7 @@ export default function DashboardView() {
 
                 {profile.dayClosed ? (
                   <div className="mt-4 rounded-2xl border border-[#E6D9C6] bg-[#FBF6ED] p-4">
-                    <p className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#8F8274]">
+                    <p className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6154]">
                       The day is sealed
                     </p>
                     <p className="mt-1.5 font-serif text-[15px] leading-snug italic text-[#211B16]">
@@ -1043,7 +1043,7 @@ export default function DashboardView() {
                   <div className="mt-4">
                     <label
                       htmlFor="evening-reflection"
-                      className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#8F8274]"
+                      className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6154]"
                     >
                       One honest line about today
                     </label>
@@ -1058,7 +1058,7 @@ export default function DashboardView() {
                     <button
                       type="button"
                       onClick={sealDay}
-                      className="cursor-pointer mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#211B16] px-5 py-2.5 text-[12.5px] font-medium text-[#F6F1E7] transition-colors hover:bg-[#C85A32]"
+                      className="cursor-pointer mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#211B16] px-5 py-2.5 text-[12.5px] font-medium text-[#F6F1E7] transition-colors hover:bg-[#A94723]"
                     >
                       <Check className="h-3.5 w-3.5" />
                       Seal the day
@@ -1068,17 +1068,17 @@ export default function DashboardView() {
 
                 {profile.loggedMoments.length > 0 && (
                   <div className="mt-5 border-t border-[#EFE7DA] pt-3">
-                    <p className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#B3A695]">
+                    <p className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#756552]">
                       Gentle wins logged today
                     </p>
                     <div className="mt-1.5 space-y-1">
                       {profile.loggedMoments.slice(0, 6).map((moment) => (
                         <div
                           key={moment.id}
-                          className="flex items-center justify-between gap-3 text-[11.5px] text-[#7A6D60]"
+                          className="flex items-center justify-between gap-3 text-[11.5px] text-[#6E6154]"
                         >
                           <span className="truncate">{moment.title}</span>
-                          <span className="shrink-0 font-mono text-[9.5px] text-[#B3A695]">
+                          <span className="shrink-0 font-mono text-[9.5px] text-[#756552]">
                             {moment.timeLabel} · +{moment.xp}
                           </span>
                         </div>
@@ -1097,7 +1097,7 @@ export default function DashboardView() {
                   </span>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#8F8274]">
+                      <p className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6154]">
                         Optional weekly brave quest
                       </p>
                       <span
@@ -1113,7 +1113,7 @@ export default function DashboardView() {
                     <h3 className="mt-1.5 font-serif text-[1.15rem] leading-snug font-normal text-[#211B16]">
                       {quest.title}
                     </h3>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-[#7A6D60]">
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-[#6E6154]">
                       {quest.description}
                     </p>
                     <div className="mt-3 flex items-center gap-2">
@@ -1124,7 +1124,7 @@ export default function DashboardView() {
                         className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11.5px] font-medium transition-colors ${
                           quest.completed
                             ? 'border border-[#D9CAB4] bg-[#F1E9DB] text-[#4E4338]'
-                            : 'bg-[#211B16] text-[#F6F1E7] hover:bg-[#C85A32]'
+                            : 'bg-[#211B16] text-[#F6F1E7] hover:bg-[#A94723]'
                         }`}
                       >
                         <Check className="h-3.5 w-3.5" />
@@ -1134,7 +1134,7 @@ export default function DashboardView() {
                         type="button"
                         onClick={swapQuest}
                         aria-label="Show another quest"
-                        className="cursor-pointer flex h-7 w-7 items-center justify-center rounded-full border border-[#E4D8C6] text-[#A79A88] transition-colors hover:border-[#C85A32] hover:text-[#C85A32]"
+                        className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-[#E4D8C6] text-[#756552] transition-colors hover:border-[#C85A32] hover:text-[#A94723]"
                       >
                         <RotateCcw className="h-3 w-3" />
                       </button>
@@ -1146,12 +1146,12 @@ export default function DashboardView() {
 
             <div className="mt-5 rounded-[26px] border border-[#E8DCCB] bg-[#F2EADB] p-5">
               <div className="flex items-center justify-between gap-3">
-                <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-[#8F8274]">
+                <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-[#6E6154]">
                   Your 90-day promise
                 </p>
                 <Link
                   href="/onboarding"
-                  className="inline-flex items-center gap-1 font-mono text-[9.5px] tracking-[0.12em] uppercase text-[#8F8274] transition-colors hover:text-[#C85A32]"
+                  className="inline-flex items-center gap-1 font-mono text-[9.5px] tracking-[0.12em] uppercase text-[#6E6154] transition-colors hover:text-[#A94723]"
                 >
                   <Pencil className="h-2.5 w-2.5" />
                   Refine
@@ -1178,7 +1178,7 @@ export default function DashboardView() {
             className="w-full max-w-sm rounded-[26px] border border-[#E7DCCB] bg-[#FCF9F3] p-6 text-center"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#8F8274]">
+              <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#6E6154]">
                 Focus · {PILLARS[focusRitual.pillar].shortLabel}
               </span>
               <button
@@ -1188,7 +1188,7 @@ export default function DashboardView() {
                   setFocusRunning(false)
                 }}
                 aria-label="Close focus timer"
-                className="cursor-pointer rounded-full p-1 text-[#A79A88] transition-colors hover:text-[#211B16]"
+                className="cursor-pointer rounded-full p-1 text-[#756552] transition-colors hover:text-[#211B16]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1206,7 +1206,7 @@ export default function DashboardView() {
               <button
                 type="button"
                 onClick={() => setFocusRunning((r) => !r)}
-                className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#211B16] px-4 py-2 text-[12px] font-medium text-[#F6F1E7] transition-colors hover:bg-[#C85A32]"
+                className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#211B16] px-4 py-2 text-[12px] font-medium text-[#F6F1E7] transition-colors hover:bg-[#A94723]"
               >
                 {focusRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                 {focusRunning ? 'Pause' : 'Resume'}

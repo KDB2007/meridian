@@ -111,27 +111,22 @@ export default function LandingPage() {
       {/* Minimal Editorial Header */}
       <header className="sticky top-0 z-40 border-b border-[#E5DAC8]/80 bg-[#F6F1E7]/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 py-4 sm:px-8">
-          <span className="hidden min-[420px]:contents">
-            <BrandMark />
-          </span>
-          <span className="min-[420px]:hidden">
-            <BrandMark compact />
-          </span>
+          <BrandMark />
 
           <nav className="hidden items-center gap-8 text-sm text-[#63574B] md:flex">
-            <a href="#living-hex" className="transition-colors hover:text-[#211B16]">
+            <a href="#living-hex" className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#211B16]">
               The Living Hex
             </a>
-            <a href="#philosophy" className="transition-colors hover:text-[#211B16]">
+            <a href="#philosophy" className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#211B16]">
               Why it feels different
             </a>
-            <a href="#stories" className="transition-colors hover:text-[#211B16]">
+            <a href="#stories" className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#211B16]">
               Example journeys
             </a>
-            <a href="#archetypes" className="transition-colors hover:text-[#211B16]">
+            <a href="#archetypes" className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#211B16]">
               Archetypes
             </a>
-            <a href="#pricing" className="transition-colors hover:text-[#211B16]">
+            <a href="#pricing" className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#211B16]">
               Pricing
             </a>
           </nav>
@@ -140,7 +135,7 @@ export default function LandingPage() {
             {sessionUser ? (
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#211B16] px-4 py-2 text-xs font-medium text-[#FCF9F3] shadow-sm transition-colors hover:bg-[#C85A32] sm:text-sm"
+                className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#211B16] px-4 py-2 text-xs font-medium text-[#FCF9F3] shadow-sm transition-colors hover:bg-[#A94723] sm:text-sm"
               >
                 {sessionUser.name}&apos;s Sanctuary
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -149,14 +144,14 @@ export default function LandingPage() {
               <>
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-xs font-medium text-[#63574B] transition-colors hover:bg-[#EDE4D5] hover:text-[#211B16] sm:px-3.5 sm:text-sm"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-xs font-medium text-[#63574B] transition-colors hover:bg-[#EDE4D5] hover:text-[#211B16] sm:px-3.5 sm:text-sm"
                 >
                   <LogIn className="h-3.5 w-3.5" />
                   Sign in
                 </Link>
                 <Link
                   href="/onboarding"
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#C85A32] px-4 py-2 text-xs font-medium text-[#FCF9F3] shadow-sm transition-all hover:bg-[#AE4A25] active:scale-[0.98] sm:text-sm"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#A94723] px-4 py-2 text-xs font-medium text-[#FCF9F3] shadow-sm transition-all hover:bg-[#AE4A25] active:scale-[0.98] sm:text-sm"
                 >
                   Begin your map
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -175,7 +170,7 @@ export default function LandingPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-16 right-0 h-[420px] w-[420px] rounded-full bg-[#C85A32]/10 blur-3xl"
+          className="pointer-events-none absolute top-16 right-0 h-[420px] w-[420px] rounded-full bg-[#A94723]/10 blur-3xl"
         />
 
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-10 pb-14 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:pt-14 lg:pb-16">
@@ -187,13 +182,13 @@ export default function LandingPage() {
             className="lg:col-span-6 xl:col-span-7"
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-[#DFD3C0] bg-[#FCF9F3] px-3.5 py-1.5 text-xs font-medium text-[#63574B] shadow-[0_1px_2px_rgba(33,27,22,0.04)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C85A32]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#A94723]" />
               A warmer ritual for becoming · 6 life pillars, zero guilt
             </div>
 
             <h1 className="mt-6 font-serif text-[2.75rem] leading-[1.06] font-normal tracking-[-0.025em] text-[#211B16] sm:text-[3.65rem] xl:text-[4.15rem]">
               Become someone you&apos;re genuinely proud to{' '}
-              <em className="italic font-light text-[#C85A32]">come home to.</em>
+              <em className="italic font-light text-[#A94723]">come home to.</em>
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#5C5044] sm:text-[1.08rem]">
@@ -207,7 +202,7 @@ export default function LandingPage() {
               <button
                 type="button"
                 onClick={() => handleStartWithSeason()}
-                className="cursor-pointer group inline-flex items-center gap-2.5 rounded-full bg-[#211B16] px-7 py-3.5 text-sm sm:text-[15px] font-medium text-[#FCF9F3] shadow-[0_12px_30px_-10px_rgba(33,27,22,0.45)] transition-all hover:bg-[#C85A32] active:scale-[0.99]"
+                className="cursor-pointer group inline-flex items-center gap-2.5 rounded-full bg-[#211B16] px-7 py-3.5 text-sm sm:text-[15px] font-medium text-[#FCF9F3] shadow-[0_12px_30px_-10px_rgba(33,27,22,0.45)] transition-all hover:bg-[#A94723] active:scale-[0.99]"
               >
                 Draw your living map
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -223,7 +218,7 @@ export default function LandingPage() {
 
             {/* Zero-Friction Season Entry Right Inside the Hero */}
             <div className="mt-7 rounded-2xl border border-[#E5DAC8] bg-[#FCF9F3]/80 p-4 max-w-xl">
-              <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8F8274]">
+              <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6E6154]">
                 OR BEGIN IN ONE TAP · WHAT SEASON FEELS CLOSEST TODAY?
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2">
@@ -232,7 +227,7 @@ export default function LandingPage() {
                     key={season.id}
                     type="button"
                     onClick={() => handleStartWithSeason(season.id)}
-                    className="cursor-pointer group inline-flex items-center gap-1.5 rounded-full border border-[#DFD2BE] bg-[#F6F1E7] px-3 py-1.5 text-xs font-medium text-[#3B3128] transition-all hover:border-[#C85A32] hover:bg-[#FCF9F3] hover:text-[#C85A32]"
+                    className="cursor-pointer group inline-flex items-center min-h-[40px] gap-1.5 rounded-full border border-[#DFD2BE] bg-[#F6F1E7] px-3 py-1.5 text-xs font-medium text-[#3B3128] transition-all hover:border-[#C85A32] hover:bg-[#FCF9F3] hover:text-[#A94723]"
                   >
                     <span>{season.title}</span>
                     <ArrowRight className="h-3 w-3 opacity-50 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -253,10 +248,10 @@ export default function LandingPage() {
           >
             <div className="relative mx-auto max-w-[430px]">
               <div className="mb-3 flex items-center justify-between px-1">
-                <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#7A6D60]">
+                <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#6E6154]">
                   03 · LEVEL UP EVERY ASPECT
                 </span>
-                <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#C85A32]">
+                <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#A94723]">
                   Interactive Preview
                 </span>
               </div>
@@ -281,7 +276,7 @@ export default function LandingPage() {
               <div className="mt-4 rounded-2xl border border-[#E5DAC8] bg-[#FCF9F3] p-4 shadow-sm">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8F8274]">
+                    <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6E6154]">
                       MENTOR WHISPER · {PILLARS[selectedPillar].label}
                     </p>
                     <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-[#4E4338]">
@@ -294,7 +289,7 @@ export default function LandingPage() {
                   <button
                     type="button"
                     onClick={handleSimulateRitual}
-                    className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#211B16] px-3.5 py-1.5 text-xs font-medium text-[#FCF9F3] transition-colors hover:bg-[#C85A32]"
+                    className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full bg-[#211B16] px-3.5 py-1.5 text-xs font-medium text-[#FCF9F3] transition-colors hover:bg-[#A94723]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Log 5-min {PILLARS[selectedPillar].shortLabel} win (+06)
@@ -304,13 +299,13 @@ export default function LandingPage() {
                     <button
                       type="button"
                       onClick={handleResetDemo}
-                      className="cursor-pointer inline-flex items-center gap-1 text-xs text-[#8F8274] hover:text-[#211B16]"
+                      className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 px-2 text-xs text-[#6E6154] hover:text-[#211B16]"
                     >
                       <RotateCcw className="h-3 w-3" />
                       Reset
                     </button>
                   ) : (
-                    <span className="font-mono text-[10px] text-[#8F8274]">
+                    <span className="font-mono text-[11px] text-[#6E6154]">
                       Tap any pillar on the hex
                     </span>
                   )}
@@ -338,7 +333,7 @@ export default function LandingPage() {
               </div>
 
               <div className="mt-4 sm:absolute sm:-bottom-6 sm:right-6 sm:mt-0 sm:max-w-[290px] rounded-2xl border border-[#E4D9C7] bg-[#FCF9F3]/96 p-4 shadow-[0_14px_34px_-16px_rgba(33,27,22,0.22)] backdrop-blur-sm">
-                <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#C85A32]">
+                <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#A94723]">
                   DESIGNED FOR REAL TUESDAYS
                 </p>
                 <p className="mt-1.5 font-serif text-base italic leading-snug text-[#211B16]">
@@ -350,7 +345,7 @@ export default function LandingPage() {
           </div>
 
           <div className="lg:col-span-6 lg:pl-4">
-            <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
+            <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A94723]">
               WHY PEOPLE STAY
             </p>
             <h2 className="mt-3 font-serif text-3xl leading-[1.15] font-normal tracking-tight text-[#211B16] sm:text-4xl">
@@ -359,7 +354,7 @@ export default function LandingPage() {
 
             <div className="mt-6 space-y-5">
               <div className="flex gap-4 border-b border-[#EFE7DA] pb-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F6EDE0] text-[#C85A32]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F6EDE0] text-[#A94723]">
                   <HeartHandshake className="h-5 w-5" />
                 </div>
                 <div>
@@ -412,7 +407,7 @@ export default function LandingPage() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-xl">
-              <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
+              <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A94723]">
                 DAY 01 VS. DAY 45 · ILLUSTRATED EXAMPLES
               </p>
               <h2 className="mt-3 font-serif text-3xl leading-[1.15] font-normal text-[#211B16] sm:text-4xl">
@@ -437,7 +432,7 @@ export default function LandingPage() {
                       setStoryPillar(story.anchorPillar)
                       setStoryView('day45')
                     }}
-                    className={`cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-all ${
+                    className={`inline-flex min-h-[40px] cursor-pointer items-center rounded-full px-4 py-2 text-xs font-medium transition-all ${
                       isSelected
                         ? 'bg-[#211B16] text-[#FCF9F3] shadow-sm'
                         : 'border border-[#DDD0BC] bg-[#FCF9F3] text-[#5C5044] hover:border-[#C85A32]/50'
@@ -453,10 +448,10 @@ export default function LandingPage() {
           <div className="mt-8 grid gap-6 lg:grid-cols-12 items-center">
             <div className="lg:col-span-5">
               <div className="mb-3 flex items-center justify-between px-1">
-                <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8F8274]">
+                <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6E6154]">
                   {activeStory.name.toUpperCase()}
                 </span>
-                <div className="inline-flex rounded-full border border-[#DFD2BE] bg-[#FCF9F3] p-0.5 font-mono text-[10px]">
+                <div className="inline-flex rounded-full border border-[#DFD2BE] bg-[#FCF9F3] p-0.5 font-mono text-[11px]">
                   <button
                     type="button"
                     onClick={() => {
@@ -466,7 +461,7 @@ export default function LandingPage() {
                     className={`cursor-pointer rounded-full px-2.5 py-0.5 transition-colors ${
                       storyView === 'day1'
                         ? 'bg-[#211B16] text-[#FCF9F3]'
-                        : 'text-[#7A6D60] hover:text-[#211B16]'
+                        : 'text-[#6E6154] hover:text-[#211B16]'
                     }`}
                   >
                     Day 1
@@ -479,8 +474,8 @@ export default function LandingPage() {
                     }}
                     className={`cursor-pointer rounded-full px-2.5 py-0.5 transition-colors ${
                       storyView === 'day45'
-                        ? 'bg-[#C85A32] text-[#FCF9F3]'
-                        : 'text-[#7A6D60] hover:text-[#211B16]'
+                        ? 'bg-[#A94723] text-[#FCF9F3]'
+                        : 'text-[#6E6154] hover:text-[#211B16]'
                     }`}
                   >
                     Day 45
@@ -503,10 +498,10 @@ export default function LandingPage() {
             <div className="lg:col-span-7">
               <div className="rounded-[28px] border border-[#E4D8C6] bg-[#FCF9F3] p-6 sm:p-7 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C85A32]">
+                  <span className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-[#A94723]">
                     {activeStory.archetypeShift}
                   </span>
-                  <span className="font-mono text-[11px] text-[#8F8274]">
+                  <span className="font-mono text-[11px] text-[#6E6154]">
                     Anchor: {PILLARS[activeStory.anchorPillar].shortLabel}
                   </span>
                 </div>
@@ -515,12 +510,12 @@ export default function LandingPage() {
                   &ldquo;{activeStory.quote}&rdquo;
                 </blockquote>
 
-                <p className="mt-3 text-xs font-medium text-[#7A6D60]">
+                <p className="mt-3 text-xs font-medium text-[#6E6154]">
                   — {activeStory.name} · {activeStory.chapter}
                 </p>
 
                 <div className="mt-5 border-t border-[#EFE7DA] pt-5">
-                  <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8F8274]">
+                  <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6E6154]">
                     THE EXACT THREE RITUALS THAT MOVED THIS HEX
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -538,7 +533,7 @@ export default function LandingPage() {
                             aria-hidden="true"
                           />
                           {r.title}
-                          <span className="font-mono text-[10px] text-[#8F8274]">{r.minutes}m</span>
+                          <span className="font-mono text-[11px] text-[#6E6154]">{r.minutes}m</span>
                         </span>
                       )
                     })}
@@ -555,7 +550,7 @@ export default function LandingPage() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-xl">
-              <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
+              <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A94723]">
                 LIGHT GAMIFICATION · EVOLVING IDENTITY
               </p>
               <h2 className="mt-3 font-serif text-3xl leading-[1.15] font-normal text-[#211B16] sm:text-4xl">
@@ -586,10 +581,10 @@ export default function LandingPage() {
                   }`}
                 >
                   <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.16em]">
-                    <span className={isActive ? 'text-[#E8A252]' : 'text-[#8F8274]'}>
+                    <span className={isActive ? 'text-[#E8A252]' : 'text-[#6E6154]'}>
                       LVL {String(stage.level).padStart(2, '0')}.
                     </span>
-                    <span className={isActive ? 'text-[#2EE59D]' : 'text-[#8F8274]'}>
+                    <span className={isActive ? 'text-[#2EE59D]' : 'text-[#6E6154]'}>
                       AVG {String(stage.minAverage).padStart(2, '0')}+
                     </span>
                   </div>
@@ -601,7 +596,7 @@ export default function LandingPage() {
                   </p>
                   <p
                     className={`mt-1 font-serif text-sm italic ${
-                      isActive ? 'text-[#D9CBB8]' : 'text-[#C85A32]'
+                      isActive ? 'text-[#D9CBB8]' : 'text-[#A94723]'
                     }`}
                   >
                     {stage.essence}
@@ -623,7 +618,7 @@ export default function LandingPage() {
       {/* Pricing & FAQ */}
       <section id="pricing" className="border-b border-[#E5DAC8] bg-[#F6F1E7] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
+          <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A94723]">
             HONEST PRICING · NO SURPRISES
           </p>
           <h2 className="mt-3 max-w-2xl font-serif text-3xl leading-[1.15] font-normal text-[#211B16] sm:text-4xl">
@@ -637,7 +632,7 @@ export default function LandingPage() {
 
           <div className="mt-8 grid gap-6 lg:grid-cols-12">
             <div className="rounded-[26px] border border-[#211B16] bg-[#161412] p-7 text-[#F6F1E7] shadow-[0_24px_50px_-24px_rgba(22,20,18,0.55)] lg:col-span-5">
-              <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#E8A252]">
+              <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#E8A252]">
                 Meridian Beta
               </p>
               <p className="mt-3 font-serif text-5xl font-normal">
@@ -653,7 +648,7 @@ export default function LandingPage() {
               </ul>
               <Link
                 href="/onboarding"
-                className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#C85A32] px-6 py-3 text-sm font-medium text-[#FCF9F3] transition-colors hover:bg-[#AE4A25]"
+                className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#A94723] px-6 py-3 text-sm font-medium text-[#FCF9F3] transition-colors hover:bg-[#AE4A25]"
               >
                 Begin your map — free
                 <ArrowRight className="h-4 w-4" />
@@ -703,10 +698,10 @@ export default function LandingPage() {
         <div className="mx-auto max-w-5xl overflow-hidden rounded-[32px] border border-[#E2D4BF] bg-[#EDE4D5] p-7 sm:p-10 text-center relative">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[#C85A32]/15 blur-3xl"
+            className="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[#A94723]/15 blur-3xl"
           />
           <div className="relative z-10 mx-auto max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCF9F3] px-3.5 py-1 font-mono text-[10px] tracking-[0.18em] uppercase text-[#C85A32]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCF9F3] px-3.5 py-1 font-mono text-[11px] tracking-[0.18em] uppercase text-[#A94723]">
               <Sparkles className="h-3 w-3" />
               Two quiet minutes
             </span>
@@ -720,7 +715,7 @@ export default function LandingPage() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/onboarding"
-                className="inline-flex items-center gap-2 rounded-full bg-[#C85A32] px-7 py-3.5 text-sm sm:text-[15px] font-medium text-[#FCF9F3] shadow-md transition-all hover:bg-[#AE4A25] active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#A94723] px-7 py-3.5 text-sm sm:text-[15px] font-medium text-[#FCF9F3] shadow-md transition-all hover:bg-[#AE4A25] active:scale-[0.98]"
               >
                 Start Question 01
                 <ArrowRight className="h-4 w-4" />
@@ -737,17 +732,17 @@ export default function LandingPage() {
       </section>
 
       <footer className="border-t border-[#E5DAC8] py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-xs text-[#8F8274] sm:flex-row sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-xs text-[#6E6154] sm:flex-row sm:px-8">
           <BrandMark />
           <p>Meridian · Built for warm, steady self-trust across all six pillars.</p>
           <nav className="flex items-center gap-5">
-            <Link href="/privacy" className="transition-colors hover:text-[#211B16]">
+            <Link href="/privacy" className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#211B16]">
               Privacy
             </Link>
-            <Link href="/terms" className="transition-colors hover:text-[#211B16]">
+            <Link href="/terms" className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#211B16]">
               Terms
             </Link>
-            <a href="#pricing" className="transition-colors hover:text-[#211B16]">
+            <a href="#pricing" className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#211B16]">
               Pricing & FAQ
             </a>
           </nav>

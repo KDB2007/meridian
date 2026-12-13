@@ -30,17 +30,17 @@ export default function PrivacyPage() {
       </header>
 
       <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
-        <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C85A32]">
+        <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#A94723]">
           Meridian · Privacy Policy
         </p>
         <h1 className="mt-3 font-serif text-4xl font-normal leading-tight">
-          Your map is yours. <em className="italic text-[#C85A32]">Here is exactly what we keep.</em>
+          Your map is yours. <em className="italic text-[#A94723]">Here is exactly what we keep.</em>
         </h1>
         <p className={p}>Last updated: December 2026</p>
 
         <h2 className={h2}>Who we are</h2>
         <p className={p}>
-          Meridian is a self-improvement web app operated by [INSERT OPERATOR NAME]. Questions
+          Meridian is a self-improvement web app operated by Meridian. Questions
           about this policy or your data: [INSERT CONTACT EMAIL].
         </p>
 
@@ -133,9 +133,9 @@ export default function PrivacyPage() {
           be highlighted here before they take effect where reasonably possible.
         </p>
 
-        <p className={`${p} mt-12 border-t border-[#E5DAC8] pt-6 text-sm text-[#8F8274]`}>
+        <p className={`${p} mt-12 border-t border-[#E5DAC8] pt-6 text-sm text-[#6E6154]`}>
           See also our{' '}
-          <Link href="/terms" className="font-medium text-[#C85A32] underline">
+          <Link href="/terms" className="font-medium text-[#A94723] underline">
             Terms of Service
           </Link>
           .

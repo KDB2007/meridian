@@ -510,7 +510,7 @@ export default function OnboardingFlow() {
             </motion.svg>
           </div>
 
-          <p className="font-mono text-xs tracking-[0.22em] uppercase text-[#C85A32]">
+          <p className="font-mono text-xs tracking-[0.22em] uppercase text-[#A94723]">
             WEAVING YOUR BLUEPRINT
           </p>
           <h2 className="mt-3 font-serif text-3xl text-[#211B16]">
@@ -594,12 +594,12 @@ export default function OnboardingFlow() {
             transition={{ duration: 0.5 }}
             className="text-center max-w-2xl mx-auto"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DFD1BC] bg-[#FCF9F3] px-3.5 py-1 font-mono text-[10px] tracking-[0.2em] uppercase text-[#C85A32]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DFD1BC] bg-[#FCF9F3] px-3.5 py-1 font-mono text-[10px] tracking-[0.2em] uppercase text-[#A94723]">
               <Sparkles className="h-3 w-3" />
               PAGE ONE · EDITION 01 · BEGUN {todayStamp.toUpperCase()}
             </span>
             <h1 className="mt-4 font-serif text-4xl leading-[1.1] text-[#211B16] sm:text-5xl">
-              Welcome to your map, <em className="italic text-[#C85A32]">{displayName}.</em>
+              Welcome to your map, <em className="italic text-[#A94723]">{displayName}.</em>
             </h1>
             <p className="mt-3 text-sm sm:text-base text-[#63574B]">
               Starting Archetype:{' '}
@@ -610,7 +610,7 @@ export default function OnboardingFlow() {
             </p>
             {earnedPreviewBadges.length > 0 && (
               <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-                <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8F8274]">
+                <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#6E6154]">
                   Your first marks
                 </span>
                 {earnedPreviewBadges.map((id) => (
@@ -644,7 +644,7 @@ export default function OnboardingFlow() {
                 variant="obsidian"
                 eyebrow={`${displayName.toUpperCase()}'S HEX.`}
               />
-              <p className="mt-3 text-center font-mono text-[11px] text-[#8F8274]">
+              <p className="mt-3 text-center font-mono text-[11px] text-[#6E6154]">
                 Toggle <strong className="text-[#211B16]">Today / 90 Days</strong> above to see your
                 steady pace compound
               </p>
@@ -659,7 +659,7 @@ export default function OnboardingFlow() {
               {/* Personal Mentor Mirror */}
               <div className="rounded-[26px] border border-[#E4D8C6] bg-[#FCF9F3] p-6 sm:p-7 shadow-sm">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C85A32]">
+                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#A94723]">
                     A NOTE FROM YOUR MENTOR
                   </span>
                   <span
@@ -690,7 +690,7 @@ export default function OnboardingFlow() {
               <div className="rounded-[26px] border border-[#E4D8C6] bg-[#FCF9F3] p-6 sm:p-7 shadow-sm">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#8F8274]">
+                    <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#6E6154]">
                       TAILORED TO YOUR PACE
                     </p>
                     <h3 className="mt-1 font-serif text-xl text-[#211B16]">
@@ -702,7 +702,7 @@ export default function OnboardingFlow() {
                   </span>
                 </div>
 
-                <p className="mt-2 text-xs text-[#8F8274]">
+                <p className="mt-2 text-xs text-[#6E6154]">
                   Use Swap on any ritual to try a different fit — your three picks are what gets
                   saved.
                 </p>
@@ -773,7 +773,7 @@ export default function OnboardingFlow() {
                       <div>
                         <label
                           htmlFor="seal-email"
-                          className="block font-mono text-[10px] tracking-[0.14em] uppercase text-[#7A6D60]"
+                          className="block font-mono text-[10px] tracking-[0.14em] uppercase text-[#6E6154]"
                         >
                           Email
                         </label>
@@ -797,7 +797,7 @@ export default function OnboardingFlow() {
                       <div>
                         <label
                           htmlFor="seal-password"
-                          className="block font-mono text-[10px] tracking-[0.14em] uppercase text-[#7A6D60]"
+                          className="block font-mono text-[10px] tracking-[0.14em] uppercase text-[#6E6154]"
                         >
                           Password (8+ chars)
                         </label>
@@ -825,7 +825,7 @@ export default function OnboardingFlow() {
                             type="button"
                             onClick={() => setShowPassword((s) => !s)}
                             aria-label={showPassword ? 'Hide password' : 'Show password'}
-                            className="cursor-pointer absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#8F8274] hover:text-[#211B16]"
+                            className="cursor-pointer absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#6E6154] hover:text-[#211B16]"
                           >
                             {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                           </button>
@@ -849,23 +849,23 @@ export default function OnboardingFlow() {
                   )}
 
                   <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="text-[11px] text-[#7A6D60] space-y-0.5">
+                    <div className="text-[11px] text-[#6E6154] space-y-0.5">
                       {!signedInUser ? (
                         <>
                           <p>Syncs your Living Hex &amp; daily rituals across every device.</p>
                           <p>
                             Already have a map?{' '}
-                            <Link href="/login" className="font-medium text-[#C85A32] underline">
+                            <Link href="/login" className="font-medium text-[#A94723] underline">
                               Sign in
                             </Link>
                           </p>
                           <p>
                             By creating an account you agree to our{' '}
-                            <Link href="/terms" className="font-medium text-[#C85A32] underline">
+                            <Link href="/terms" className="font-medium text-[#A94723] underline">
                               Terms
                             </Link>{' '}
                             and{' '}
-                            <Link href="/privacy" className="font-medium text-[#C85A32] underline">
+                            <Link href="/privacy" className="font-medium text-[#A94723] underline">
                               Privacy Policy
                             </Link>
                             .
@@ -895,7 +895,7 @@ export default function OnboardingFlow() {
                       >
                         <span
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-y-0 left-0 bg-[#C85A32] transition-[width] duration-75"
+                          className="pointer-events-none absolute inset-y-0 left-0 bg-[#A94723] transition-[width] duration-75"
                           style={{ width: `${sealProgress}%` }}
                         />
                         <span className="relative z-10 inline-flex items-center gap-2">
@@ -913,7 +913,7 @@ export default function OnboardingFlow() {
                         type="button"
                         disabled={submitting}
                         onClick={() => void handleSealAndSave()}
-                        className="cursor-pointer text-[11px] text-[#7A6D60] underline decoration-[#CBBCA6] underline-offset-2 hover:text-[#211B16]"
+                        className="cursor-pointer text-[11px] text-[#6E6154] underline decoration-[#CBBCA6] underline-offset-2 hover:text-[#211B16]"
                       >
                         or tap here to save &amp; enter immediately
                       </button>
@@ -944,7 +944,7 @@ export default function OnboardingFlow() {
                 <div
                   key={qNum}
                   className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
-                    isDone ? 'bg-[#C85A32]' : isCurrent ? 'bg-[#211B16]' : 'bg-[#E3D7C5]'
+                    isDone ? 'bg-[#A94723]' : isCurrent ? 'bg-[#211B16]' : 'bg-[#E3D7C5]'
                   }`}
                 />
               )
@@ -956,7 +956,7 @@ export default function OnboardingFlow() {
               type="button"
               onClick={() => setSoundEnabled((s) => !s)}
               title={soundEnabled ? 'Mute studio audio' : 'Enable studio audio'}
-              className="cursor-pointer rounded-full p-1.5 text-[#7A6D60] hover:bg-[#EDE4D5] hover:text-[#211B16]"
+              className="cursor-pointer rounded-full p-1.5 text-[#6E6154] hover:bg-[#EDE4D5] hover:text-[#211B16]"
             >
               {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
             </button>
@@ -965,7 +965,7 @@ export default function OnboardingFlow() {
             </span>
             <Link
               href="/login"
-              className="hidden sm:inline text-xs text-[#8F8274] hover:text-[#211B16]"
+              className="hidden sm:inline text-xs text-[#6E6154] hover:text-[#211B16]"
             >
               Sign in
             </Link>
@@ -1067,7 +1067,7 @@ export default function OnboardingFlow() {
         </div>
       </div>
 
-      <main className="mx-auto grid w-full max-w-6xl flex-1 items-start gap-10 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-12 lg:gap-12">
+      <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7 flex flex-col justify-between">
           <AnimatePresence mode="wait">
             <motion.div
@@ -1079,7 +1079,7 @@ export default function OnboardingFlow() {
             >
               {step === 1 && (
                 <div>
-                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
+                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A94723]">
                     QUESTION 01 · FIRST HELLO
                   </p>
                   <h1 className="mt-3 font-serif text-3xl leading-[1.15] text-[#211B16] sm:text-[2.5rem]">
@@ -1107,7 +1107,7 @@ export default function OnboardingFlow() {
                     />
 
                     {answers.name.trim() ? (
-                      <p className="mt-4 font-serif text-lg italic text-[#C85A32]">
+                      <p className="mt-4 font-serif text-lg italic text-[#A94723]">
                         Good to meet you, {answers.name.trim()}. Take a slow breath—this will only
                         take two quiet minutes.
                       </p>
@@ -1118,7 +1118,7 @@ export default function OnboardingFlow() {
 
               {step === 2 && (
                 <div>
-                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
+                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A94723]">
                     QUESTION 02 · HONEST CHECK-IN
                   </p>
                   <h1 className="mt-3 font-serif text-3xl leading-[1.15] text-[#211B16] sm:text-[2.35rem]">
@@ -1149,7 +1149,7 @@ export default function OnboardingFlow() {
                             <span
                               className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                                 active
-                                  ? 'border-[#C85A32] bg-[#C85A32] text-white'
+                                  ? 'border-[#C85A32] bg-[#A94723] text-white'
                                   : 'border-[#D4C6B2]'
                               }`}
                             >
@@ -1168,7 +1168,7 @@ export default function OnboardingFlow() {
 
               {step === 3 && (
                 <div>
-                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
+                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A94723]">
                     QUESTION 03 · ENERGY LEAKS
                   </p>
                   <h1 className="mt-3 font-serif text-3xl leading-[1.15] text-[#211B16] sm:text-[2.35rem]">
@@ -1204,7 +1204,7 @@ export default function OnboardingFlow() {
                       )
                     })}
                   </div>
-                  <p className="mt-4 font-mono text-[11px] text-[#8F8274]">
+                  <p className="mt-4 font-mono text-[11px] text-[#6E6154]">
                     Selected {answers.frictions.length} of 2
                   </p>
                 </div>
@@ -1212,7 +1212,7 @@ export default function OnboardingFlow() {
 
               {step === 4 && (
                 <div>
-                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
+                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A94723]">
                     QUESTION 04 · YOUR HONEST SHAPE
                   </p>
                   <h1 className="mt-3 font-serif text-3xl leading-[1.15] text-[#211B16] sm:text-[2.35rem]">
@@ -1245,7 +1245,7 @@ export default function OnboardingFlow() {
                               <span className="font-mono text-xs font-semibold tracking-[0.14em] uppercase text-[#211B16]">
                                 {meta.label}
                               </span>
-                              <span className="hidden sm:inline text-xs text-[#8F8274]">
+                              <span className="hidden sm:inline text-xs text-[#6E6154]">
                                 · {meta.tagline.split('.')[0]}
                               </span>
                             </div>
@@ -1285,11 +1285,11 @@ export default function OnboardingFlow() {
 
               {step === 5 && (
                 <div>
-                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
+                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A94723]">
                     QUESTION 05 · YOUR 30-DAY ANCHOR
                   </p>
                   <h1 className="mt-3 font-serif text-3xl leading-[1.15] text-[#211B16] sm:text-[2.35rem]">
-                    If just <em className="italic text-[#C85A32]">one</em> pillar felt noticeably
+                    If just <em className="italic text-[#A94723]">one</em> pillar felt noticeably
                     stronger in 30 days, which would lift everything else?
                   </h1>
                   <p className="mt-3 text-sm sm:text-base text-[#63574B]">
@@ -1329,7 +1329,7 @@ export default function OnboardingFlow() {
                             </span>
                             <span
                               className={`font-mono text-[11px] ${
-                                selected ? 'text-[#CFC6B8]' : 'text-[#8F8274]'
+                                selected ? 'text-[#CFC6B8]' : 'text-[#6E6154]'
                               }`}
                             >
                               NOW {String(answers.baselineScores[pillarId]).padStart(3, '0')}
@@ -1351,7 +1351,7 @@ export default function OnboardingFlow() {
 
               {step === 6 && (
                 <div>
-                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
+                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A94723]">
                     QUESTION 06 · YOUR HONEST PACE
                   </p>
                   <h1 className="mt-3 font-serif text-3xl leading-[1.15] text-[#211B16] sm:text-[2.35rem]">
@@ -1394,7 +1394,7 @@ export default function OnboardingFlow() {
                           <span
                             className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                               active
-                                ? 'border-[#C85A32] bg-[#C85A32] text-white'
+                                ? 'border-[#C85A32] bg-[#A94723] text-white'
                                 : 'border-[#D4C6B2]'
                             }`}
                           >
@@ -1409,7 +1409,7 @@ export default function OnboardingFlow() {
 
               {step === 7 && (
                 <div>
-                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
+                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A94723]">
                     QUESTION 07 · GOLDEN WINDOW
                   </p>
                   <h1 className="mt-3 font-serif text-3xl leading-[1.15] text-[#211B16] sm:text-[2.35rem]">
@@ -1442,14 +1442,14 @@ export default function OnboardingFlow() {
                           <div
                             className={`flex h-9 w-9 items-center justify-center rounded-xl ${
                               active
-                                ? 'bg-[#C85A32] text-[#FCF9F3]'
+                                ? 'bg-[#A94723] text-[#FCF9F3]'
                                 : 'bg-[#EFE7DA] text-[#63574B]'
                             }`}
                           >
                             <Icon className="h-4 w-4" />
                           </div>
                           <p className="mt-4 font-serif text-lg text-[#211B16]">{slot.title}</p>
-                          <p className="mt-0.5 font-mono text-[10px] tracking-wider uppercase text-[#C85A32]">
+                          <p className="mt-0.5 font-mono text-[10px] tracking-wider uppercase text-[#A94723]">
                             {slot.window}
                           </p>
                           <p className="mt-2 text-xs leading-relaxed text-[#63574B]">
@@ -1464,7 +1464,7 @@ export default function OnboardingFlow() {
 
               {step === 8 && (
                 <div>
-                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
+                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A94723]">
                     QUESTION 08 · STAYING IN RHYTHM
                   </p>
                   <h1 className="mt-3 font-serif text-3xl leading-[1.15] text-[#211B16] sm:text-[2.35rem]">
@@ -1500,7 +1500,7 @@ export default function OnboardingFlow() {
                             <span
                               className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                                 active
-                                  ? 'border-[#C85A32] bg-[#C85A32] text-white'
+                                  ? 'border-[#C85A32] bg-[#A94723] text-white'
                                   : 'border-[#D4C6B2]'
                               }`}
                             >
@@ -1519,7 +1519,7 @@ export default function OnboardingFlow() {
 
               {step === 9 && (
                 <div>
-                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#C85A32]">
+                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A94723]">
                     QUESTION 09 · YOUR 90-DAY ANCHOR
                   </p>
                   <h1 className="mt-3 font-serif text-3xl leading-[1.15] text-[#211B16] sm:text-[2.35rem]">
@@ -1533,7 +1533,7 @@ export default function OnboardingFlow() {
                   <div className="mt-7 rounded-[24px] border border-[#DFD2BE] bg-[#FCF9F3] p-6 shadow-sm">
                     <label
                       htmlFor="future-promise-input"
-                      className="block font-serif text-xl italic text-[#C85A32]"
+                      className="block font-serif text-xl italic text-[#A94723]"
                     >
                       &ldquo;I&apos;m glad we didn&apos;t give up on...&rdquo;
                     </label>
@@ -1549,7 +1549,7 @@ export default function OnboardingFlow() {
                     />
 
                     <div className="mt-4 border-t border-[#EFE7DA] pt-4">
-                      <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#8F8274]">
+                      <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#6E6154]">
                         OR TAP A STARTING LINE TO MAKE IT YOURS
                       </p>
                       <div className="mt-2.5 flex flex-wrap gap-2">
@@ -1583,7 +1583,7 @@ export default function OnboardingFlow() {
                 transition={{ duration: 0.25 }}
                 className="mt-6 flex items-start gap-3 rounded-2xl border border-[#E5D7C3] bg-[#FCF9F3]/90 px-4 py-3.5"
               >
-                <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#C85A32]" />
+                <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#A94723]" />
                 <p className="font-serif text-[14.5px] italic leading-relaxed text-[#463B31]">
                   {liveWhisper}
                 </p>
@@ -1607,7 +1607,7 @@ export default function OnboardingFlow() {
               onClick={goNext}
               className={`inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-medium transition-all ${
                 canAdvance
-                  ? 'cursor-pointer bg-[#211B16] text-[#FCF9F3] shadow-sm hover:bg-[#C85A32] active:scale-[0.98]'
+                  ? 'cursor-pointer bg-[#211B16] text-[#FCF9F3] shadow-sm hover:bg-[#A94723] active:scale-[0.98]'
                   : 'cursor-not-allowed bg-[#DDD2C0] text-[#9A8E80]'
               }`}
             >
@@ -1620,10 +1620,10 @@ export default function OnboardingFlow() {
         <aside className="hidden lg:block lg:col-span-5 lg:sticky lg:top-24">
           <div className="mx-auto max-w-[390px]">
             <div className="mb-2.5 flex items-center justify-between px-1">
-              <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#8F8274]">
+              <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#6E6154]">
                 LIVE MAP PREVIEW
               </span>
-              <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#C85A32]">
+              <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#A94723]">
                 {step === 1 ? 'Awakening...' : `${wovenPct}% woven`}
               </span>
             </div>
@@ -1641,25 +1641,25 @@ export default function OnboardingFlow() {
             />
 
             {step < 4 && (
-              <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-[#8F8274]">
+              <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6154]">
                 Your shape takes form at Question 04
               </p>
             )}
 
             <div className="mt-4 rounded-2xl border border-[#E4D8C6] bg-[#FCF9F3] p-4 text-xs text-[#63574B]">
-              <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#8F8274]">
+              <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#6E6154]">
                 WHAT WE&apos;RE HEARING SO FAR
               </p>
               <div className="mt-2.5 space-y-1.5">
                 <p>
-                  <span className="text-[#8F8274]">Name:</span>{' '}
+                  <span className="text-[#6E6154]">Name:</span>{' '}
                   <span className="font-medium text-[#211B16]">
                     {answers.name.trim() || 'Waiting for hello...'}
                   </span>
                 </p>
                 {explicit.season && (
                   <p>
-                    <span className="text-[#8F8274]">Season:</span>{' '}
+                    <span className="text-[#6E6154]">Season:</span>{' '}
                     <span className="font-medium text-[#211B16]">
                       {SEASONS.find((s) => s.id === answers.season)?.title}
                     </span>
@@ -1667,7 +1667,7 @@ export default function OnboardingFlow() {
                 )}
                 {explicit.anchor && (
                   <p>
-                    <span className="text-[#8F8274]">30-Day Anchor:</span>{' '}
+                    <span className="text-[#6E6154]">30-Day Anchor:</span>{' '}
                     <span
                       className="font-mono font-semibold uppercase"
                       style={{ color: PILLARS[answers.anchorPillar].linenColor }}
@@ -1678,7 +1678,7 @@ export default function OnboardingFlow() {
                 )}
                 {explicit.pace && (
                   <p>
-                    <span className="text-[#8F8274]">Daily Space:</span>{' '}
+                    <span className="text-[#6E6154]">Daily Space:</span>{' '}
                     <span className="font-medium text-[#211B16]">
                       {PACE_OPTIONS.find((p) => p.id === answers.pace)?.title} (
                       {PACE_OPTIONS.find((p) => p.id === answers.pace)?.duration})

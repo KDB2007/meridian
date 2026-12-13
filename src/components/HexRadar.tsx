@@ -207,7 +207,7 @@ export default function HexRadar({
               <button
                 type="button"
                 onClick={() => setShowProjection(false)}
-                className={`inline-flex min-h-[32px] cursor-pointer items-center rounded-full px-2.5 py-1 transition-all ${
+                className={`inline-flex min-h-[40px] cursor-pointer items-center rounded-full px-2.5 py-1 transition-all ${
                   !viewingProjection
                     ? isObsidian
                       ? 'bg-[#F6F1E7] text-[#161412] font-semibold'
@@ -222,7 +222,7 @@ export default function HexRadar({
               <button
                 type="button"
                 onClick={() => setShowProjection(true)}
-                className={`inline-flex min-h-[32px] cursor-pointer items-center rounded-full px-2.5 py-1 transition-all ${
+                className={`inline-flex min-h-[40px] cursor-pointer items-center rounded-full px-2.5 py-1 transition-all ${
                   viewingProjection
                     ? 'bg-[#E8A246] text-[#161412] font-semibold'
                     : isObsidian
@@ -240,7 +240,7 @@ export default function HexRadar({
               type="button"
               onClick={onToggleVariant}
               title={isObsidian ? 'Switch to Sunlit Paper' : 'Switch to Studio Obsidian'}
-              className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors cursor-pointer ${
                 isObsidian
                   ? 'bg-white/[0.06] text-[#CFC6B8] hover:bg-white/[0.12]'
                   : 'bg-[#EFE7DA] text-[#63574B] hover:bg-[#E6DAC7]'
@@ -504,7 +504,7 @@ export default function HexRadar({
         <div className="relative z-10 mb-2 flex items-center justify-center gap-3 font-mono text-[10px]">
           <span
             className={`inline-flex items-center gap-1.5 ${
-              isObsidian ? 'text-[#B4AA9D]' : 'text-[#7A6D60]'
+              isObsidian ? 'text-[#B4AA9D]' : 'text-[#6E6154]'
             }`}
           >
             <span
@@ -559,7 +559,7 @@ export default function HexRadar({
               isObsidian ? 'border-white/10' : 'border-[#211B16]/10'
             }`}
           >
-            <span className={isObsidian ? 'text-[#A39A8E]' : 'text-[#7A6D60]'}>
+            <span className={isObsidian ? 'text-[#A39A8E]' : 'text-[#6E6154]'}>
               LVL {formatLevel(archetype.level)}.
             </span>
 
@@ -591,8 +591,8 @@ export default function HexRadar({
                       ? '#2EE59D'
                       : '#19875E'
                     : isObsidian
-                      ? '#8F8274'
-                      : '#8F8274',
+                      ? '#A79A88'
+                      : '#6E6154',
               }}
             >
               +{String(displayDelta).padStart(2, '0')}

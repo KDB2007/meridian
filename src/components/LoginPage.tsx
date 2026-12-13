@@ -78,11 +78,11 @@ export default function LoginPage() {
           className="lg:col-span-6"
         >
           <div className="rounded-[30px] border border-[#E4D8C6] bg-[#FCF9F3] p-7 sm:p-9 shadow-[0_22px_50px_-28px_rgba(33,27,22,0.22)]">
-            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C85A32]">
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#A94723]">
               WELCOME BACK
             </p>
             <h1 className="mt-2.5 font-serif text-3xl sm:text-4xl leading-tight font-normal text-[#211B16]">
-              Return to your <em className="italic text-[#C85A32]">sanctuary.</em>
+              Return to your <em className="italic text-[#A94723]">sanctuary.</em>
             </h1>
             <p className="mt-2.5 text-sm leading-relaxed text-[#63574B]">
               Your Living Hex, 90-day promise, and daily rituals are right where you left them.
@@ -92,7 +92,7 @@ export default function LoginPage() {
               <div>
                 <label
                   htmlFor="login-email"
-                  className="block font-mono text-[10px] tracking-[0.16em] uppercase text-[#7A6D60]"
+                  className="block font-mono text-[10px] tracking-[0.16em] uppercase text-[#6E6154]"
                 >
                   Email Address
                 </label>
@@ -114,7 +114,7 @@ export default function LoginPage() {
               <div>
                 <label
                   htmlFor="login-password"
-                  className="block font-mono text-[10px] tracking-[0.16em] uppercase text-[#7A6D60]"
+                  className="block font-mono text-[10px] tracking-[0.16em] uppercase text-[#6E6154]"
                 >
                   Password
                 </label>
@@ -134,7 +134,7 @@ export default function LoginPage() {
                     type="button"
                     onClick={() => setShowPassword((s) => !s)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-[#8F8274] hover:text-[#211B16]"
+                    className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-[#6E6154] hover:text-[#211B16]"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -144,7 +144,7 @@ export default function LoginPage() {
               <div className="text-right">
                 <Link
                   href="/forgot-password"
-                  className="text-xs font-medium text-[#A94723] underline decoration-[#C85A32]/40 underline-offset-2 hover:text-[#C85A32]"
+                  className="text-xs font-medium text-[#A94723] underline decoration-[#C85A32]/40 underline-offset-2 hover:text-[#A94723]"
                 >
                   Forgot your password?
                 </Link>
@@ -162,7 +162,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="cursor-pointer mt-2 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#211B16] px-6 py-3.5 text-sm font-medium text-[#FCF9F3] shadow-sm transition-all hover:bg-[#C85A32] disabled:opacity-60"
+                className="cursor-pointer mt-2 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#211B16] px-6 py-3.5 text-sm font-medium text-[#FCF9F3] shadow-sm transition-all hover:bg-[#A94723] disabled:opacity-60"
               >
                 {submitting ? 'Opening your sanctuary...' : 'Sign in to my map'}
                 <ArrowRight className="h-4 w-4" />
@@ -173,7 +173,7 @@ export default function LoginPage() {
               Haven&apos;t drawn your living map yet?{' '}
               <Link
                 href="/onboarding"
-                className="font-medium text-[#C85A32] underline decoration-[#C85A32]/40 underline-offset-2 hover:text-[#A94723]"
+                className="font-medium text-[#A94723] underline decoration-[#C85A32]/40 underline-offset-2 hover:text-[#A94723]"
               >
                 Start the 2-minute onboarding
               </Link>
