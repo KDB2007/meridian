@@ -667,9 +667,35 @@ const WINDOW_LINES: Record<RhythmTimeId, string> = {
 
 const lowerFirst = (s: string) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 
+const PACE_TIERS: PaceId[] = ['gentle', 'steady', 'deep'];
+/** Below this hex score a pillar's ritual drops one pace tier (gentler task). */
+const CRITICAL_TIER_THRESHOLD = 28;
+/** At/above this hex score a pillar is a strength: minutes stretch instead. */
+const STRONG_THRESHOLD = 55;
+/** Below this, a remaining pillar is critical enough to claim slot 3. */
+const CRITICAL_SLOT_THRESHOLD = 25;
+
 export function generateRitualsForAnswers(answers: OnboardingAnswers): DailyRitual[] {
-  const scaleMinutes = (m: number) =>
-    Math.max(3, Math.round(m * SEASON_MINUTES_SCALE[answers.season]));
+  const scoreOf = (pillar: PillarId) => answers.baselineScores[pillar] ?? 30;
+
+  // Hex-driven intensity: weak pillars get the gentler template tier
+  // (never above the user's chosen pace); strong pillars keep their tier
+  // but stretch in minutes. Tier and minutes both follow the hex score
+  // of that ritual's own pillar, then the season scale applies on top.
+  const effectivePaceFor = (pillar: PillarId): PaceId => {
+    const idx = PACE_TIERS.indexOf(answers.pace);
+    return scoreOf(pillar) < CRITICAL_TIER_THRESHOLD
+      ? PACE_TIERS[Math.max(0, idx - 1)]
+      : answers.pace;
+  };
+  const bandScaleFor = (pillar: PillarId) => {
+    const s = scoreOf(pillar);
+    if (s < CRITICAL_TIER_THRESHOLD) return 0.7;
+    if (s >= STRONG_THRESHOLD) return 1.2;
+    return 1;
+  };
+  const scaleMinutes = (m: number, pillar: PillarId) =>
+    Math.max(3, Math.round(m * SEASON_MINUTES_SCALE[answers.season] * bandScaleFor(pillar)));
 
   const frictionById = (id: string) => FRICTION_OPTIONS.find((f) => f.id === id);
   // User's own friction order matters: onboarding records picks in order.
@@ -684,40 +710,59 @@ export function generateRitualsForAnswers(answers: OnboardingAnswers): DailyRitu
     chosen.push(sortedLowest[0]);
   }
 
-  // Slot 3: dedicated counter-habit ritual for a friction. Prefer the first
-  // friction (in the user's order) whose pillar is not already taken; if
-  // every friction points at a chosen pillar, still use friction #1's
-  // dedicated text instead of a generic template.
+  // Slot 3 resolution, in priority order:
+  //  1. a friction whose pillar is not already in the trio -> its
+  //     dedicated counter-habit ritual;
+  //  2. a remaining critical pillar (score < 25) -> its (gentler) template;
+  //  3. friction #1's dedicated ritual even if its pillar duplicates;
+  //  4. the next-weakest pillar's template.
   const unusedFrictionId = frictionIds.find(
     (id) => !chosen.includes(frictionById(id)!.pillarHint),
   );
-  const slot3FrictionId = unusedFrictionId || frictionIds[0];
-  const slot3Pillar = slot3FrictionId
-    ? frictionById(slot3FrictionId)!.pillarHint
-    : sortedLowest[1] || 'mental';
-  const slot3Template = slot3FrictionId
-    ? FRICTION_RITUALS[slot3FrictionId][answers.pace]
-    : RITUAL_LIBRARY[slot3Pillar][answers.pace];
+  const criticalCandidate =
+    sortedLowest[1] && scoreOf(sortedLowest[1]) < CRITICAL_SLOT_THRESHOLD
+      ? sortedLowest[1]
+      : undefined;
+
+  let slot3Pillar: PillarId;
+  let slot3Template: { title: string; subtitle: string; minutes: number; xp: number };
+  if (unusedFrictionId) {
+    slot3Pillar = frictionById(unusedFrictionId)!.pillarHint;
+    slot3Template = FRICTION_RITUALS[unusedFrictionId][effectivePaceFor(slot3Pillar)];
+  } else if (criticalCandidate) {
+    slot3Pillar = criticalCandidate;
+    slot3Template = RITUAL_LIBRARY[slot3Pillar][effectivePaceFor(slot3Pillar)];
+  } else if (frictionIds[0]) {
+    slot3Pillar = frictionById(frictionIds[0])!.pillarHint;
+    slot3Template = FRICTION_RITUALS[frictionIds[0]][effectivePaceFor(slot3Pillar)];
+  } else {
+    slot3Pillar = sortedLowest[1] || 'mental';
+    slot3Template = RITUAL_LIBRARY[slot3Pillar][effectivePaceFor(slot3Pillar)];
+  }
 
   const promiseWords = (answers.futurePromise || '').trim().split(/\s+/).filter(Boolean);
   const promiseEcho = promiseWords.length
     ? ` Your words: "${promiseWords.slice(0, 8).join(' ')}${promiseWords.length > 8 ? '…' : ''}"`
     : '';
 
+  const anchorTemplate = RITUAL_LIBRARY[answers.anchorPillar][effectivePaceFor(answers.anchorPillar)];
+  const slot2Pillar = sortedLowest[0] || 'mental';
+  const slot2Template = RITUAL_LIBRARY[slot2Pillar][effectivePaceFor(slot2Pillar)];
+
   const slots: { pillar: PillarId; title: string; subtitle: string; minutes: number; xp: number }[] = [
     {
       pillar: answers.anchorPillar,
-      title: RITUAL_LIBRARY[answers.anchorPillar][answers.pace].title,
-      subtitle: `${RITUAL_LIBRARY[answers.anchorPillar][answers.pace].subtitle} ${MOTIVATION_LINES[answers.motivation]}${promiseEcho}`,
-      minutes: RITUAL_LIBRARY[answers.anchorPillar][answers.pace].minutes,
-      xp: RITUAL_LIBRARY[answers.anchorPillar][answers.pace].xp,
+      title: anchorTemplate.title,
+      subtitle: `${anchorTemplate.subtitle} ${MOTIVATION_LINES[answers.motivation]}${promiseEcho}`,
+      minutes: anchorTemplate.minutes,
+      xp: anchorTemplate.xp,
     },
     {
-      pillar: sortedLowest[0] || 'mental',
-      title: RITUAL_LIBRARY[sortedLowest[0] || 'mental'][answers.pace].title,
-      subtitle: `${RITUAL_LIBRARY[sortedLowest[0] || 'mental'][answers.pace].subtitle} ${WINDOW_LINES[answers.bestTime]}`,
-      minutes: RITUAL_LIBRARY[sortedLowest[0] || 'mental'][answers.pace].minutes,
-      xp: RITUAL_LIBRARY[sortedLowest[0] || 'mental'][answers.pace].xp,
+      pillar: slot2Pillar,
+      title: slot2Template.title,
+      subtitle: `${slot2Template.subtitle} ${WINDOW_LINES[answers.bestTime]}`,
+      minutes: slot2Template.minutes,
+      xp: slot2Template.xp,
     },
     {
       pillar: slot3Pillar,
@@ -733,7 +778,7 @@ export function generateRitualsForAnswers(answers: OnboardingAnswers): DailyRitu
     title: slot.title,
     subtitle: slot.subtitle,
     pillar: slot.pillar,
-    minutes: scaleMinutes(slot.minutes),
+    minutes: scaleMinutes(slot.minutes, slot.pillar),
     xp: slot.xp,
     completed: false,
   }));
