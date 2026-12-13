@@ -670,8 +670,6 @@ const lowerFirst = (s: string) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : 
 const PACE_TIERS: PaceId[] = ['gentle', 'steady', 'deep'];
 /** Below this hex score a pillar's ritual drops one pace tier (gentler task). */
 const CRITICAL_TIER_THRESHOLD = 28;
-/** At/above this hex score a pillar is a strength: minutes stretch instead. */
-const STRONG_THRESHOLD = 55;
 /** Below this, a remaining pillar is critical enough to claim slot 3. */
 const CRITICAL_SLOT_THRESHOLD = 25;
 
@@ -679,23 +677,32 @@ export function generateRitualsForAnswers(answers: OnboardingAnswers): DailyRitu
   const scoreOf = (pillar: PillarId) => answers.baselineScores[pillar] ?? 30;
 
   // Hex-driven intensity: weak pillars get the gentler template tier
-  // (never above the user's chosen pace); strong pillars keep their tier
-  // but stretch in minutes. Tier and minutes both follow the hex score
-  // of that ritual's own pillar, then the season scale applies on top.
+  // (never above the user's chosen pace), and every pillar's dose —
+  // minutes and XP — scales continuously with its own hex score, so
+  // different hex levels never receive the identical ritual. The
+  // season scale applies on top. No bands, no plateaus (beyond
+  // whole-minute rounding on the shortest templates).
   const effectivePaceFor = (pillar: PillarId): PaceId => {
     const idx = PACE_TIERS.indexOf(answers.pace);
     return scoreOf(pillar) < CRITICAL_TIER_THRESHOLD
       ? PACE_TIERS[Math.max(0, idx - 1)]
       : answers.pace;
   };
-  const bandScaleFor = (pillar: PillarId) => {
-    const s = scoreOf(pillar);
-    if (s < CRITICAL_TIER_THRESHOLD) return 0.7;
-    if (s >= STRONG_THRESHOLD) return 1.2;
-    return 1;
+  const scoreFactorFor = (pillar: PillarId) => {
+    const s = Math.max(0, Math.min(100, scoreOf(pillar)));
+    return 0.65 + (s / 100) * 0.7;
+  };
+  const xpFactorFor = (pillar: PillarId) => {
+    const s = Math.max(0, Math.min(100, scoreOf(pillar)));
+    return 0.85 + s / 300;
   };
   const scaleMinutes = (m: number, pillar: PillarId) =>
-    Math.max(3, Math.round(m * SEASON_MINUTES_SCALE[answers.season] * bandScaleFor(pillar)));
+    Math.min(
+      60,
+      Math.max(3, Math.round(m * SEASON_MINUTES_SCALE[answers.season] * scoreFactorFor(pillar))),
+    );
+  const scaleXp = (xp: number, pillar: PillarId) =>
+    Math.max(1, Math.round(xp * xpFactorFor(pillar)));
 
   const frictionById = (id: string) => FRICTION_OPTIONS.find((f) => f.id === id);
   // User's own friction order matters: onboarding records picks in order.
@@ -779,7 +786,7 @@ export function generateRitualsForAnswers(answers: OnboardingAnswers): DailyRitu
     subtitle: slot.subtitle,
     pillar: slot.pillar,
     minutes: scaleMinutes(slot.minutes, slot.pillar),
-    xp: slot.xp,
+    xp: scaleXp(slot.xp, slot.pillar),
     completed: false,
   }));
 }
