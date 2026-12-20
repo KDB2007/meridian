@@ -80,6 +80,32 @@ export interface ArchetypeStage {
   essence: string;
 }
 
+export type EvidenceConfidence = 'low' | 'medium' | 'high'
+export type EvidenceStance = 'supporting' | 'counter'
+
+export interface PillarEvidenceItem {
+  id: string
+  pillar: PillarId
+  stance: EvidenceStance
+  kind: 'ritual' | 'win' | 'reflection' | 'quest' | 'rhythm'
+  label: string
+  occurredAt: string
+  weight: number
+}
+
+export interface PillarEvidenceSummary {
+  pillar: PillarId
+  score: number
+  baselineScore: number
+  confidence: EvidenceConfidence
+  confidenceScore: number
+  supportWeight: number
+  counterWeight: number
+  latestActivityAt?: string
+  supporting: PillarEvidenceItem[]
+  counter: PillarEvidenceItem[]
+}
+
 export interface EarnedBadge {
   badgeId: string
   /** ISO timestamp of when the badge was granted (server-assigned). */
@@ -106,4 +132,6 @@ export interface UserProfile {
   createdAt: string;
   /** Permanently unlocked badges, oldest first. Server-granted only. */
   badges?: EarnedBadge[];
+  /** Server-derived pillar evidence; omitted from client-submitted profiles. */
+  evidenceSummary?: PillarEvidenceSummary[];
 }

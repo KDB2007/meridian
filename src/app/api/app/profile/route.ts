@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { PILLAR_ORDER, getArchetypeForScores, getLocalDateKey } from '@/data/meridianData'
 import { appAuth } from '@/lib/app-auth'
 import {
+  buildEvidenceSummary,
   evaluateAndGrantBadges,
   payloadUserToProfile,
   profileToPayloadData,
@@ -16,7 +17,9 @@ export async function GET() {
   if (!user) {
     return NextResponse.json({ error: 'Not signed in.' }, { status: 401 })
   }
-  return NextResponse.json({ profile: payloadUserToProfile(user) })
+  const profile = payloadUserToProfile(user)
+  profile.evidenceSummary = await buildEvidenceSummary(user, profile)
+  return NextResponse.json({ profile })
 }
 
 export async function PATCH(request: Request) {
@@ -117,6 +120,7 @@ export async function PATCH(request: Request) {
     // Server-side badge evaluation (clients can never set badges).
     const granted = await evaluateAndGrantBadges(updated as unknown as Record<string, unknown>)
     savedProfile.badges = granted.profile.badges
+    savedProfile.evidenceSummary = await buildEvidenceSummary(user, savedProfile)
 
     return NextResponse.json({ ok: true, profile: savedProfile, newBadges: granted.newlyGranted })
   } catch {

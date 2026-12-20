@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { appAuth } from '@/lib/app-auth'
-import { evaluateAndGrantBadges } from '@/lib/meridian-mapper'
+import { buildEvidenceSummary, evaluateAndGrantBadges } from '@/lib/meridian-mapper'
 
 export async function GET() {
   const user = await appAuth.getCurrentUser()
@@ -12,6 +12,7 @@ export async function GET() {
   const { profile, newlyGranted } = await evaluateAndGrantBadges(
     user as unknown as Record<string, unknown>,
   )
+  profile.evidenceSummary = await buildEvidenceSummary(user, profile)
   return NextResponse.json({
     authenticated: true,
     user: {

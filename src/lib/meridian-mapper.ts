@@ -5,6 +5,8 @@ import {
   getArchetypeForScores,
   getLocalDateKey,
   getWeeklyQuestForPillar,
+  summarizePillarEvidence,
+  type EvidenceSourceItem,
 } from '@/data/meridianData'
 import { getPayloadClient } from './payload'
 import type {
@@ -254,6 +256,166 @@ export function payloadUserToProfile(doc: Record<string, unknown>): UserProfile 
     // intentionally NOT part of profileToPayloadData's allowlist.
     badges: sanitizeBadges(doc.badges),
   }
+}
+
+function eventDateLabel(iso: string): string {
+  const date = new Date(iso)
+  return Number.isFinite(date.getTime())
+    ? new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(date)
+    : 'Earlier'
+}
+
+function safeActivityLabel(value: unknown, fallback: string): string {
+  const label = typeof value === 'string' ? value.trim().replace(/\s+/g, ' ').slice(0, 120) : ''
+  return label || fallback
+}
+
+/**
+ * Builds the privacy-safe evidence summary from durable Meridian records.
+ * Reflection prose is deliberately never read into evidence items; only
+ * dates, counts, moods, and aggregate totals are used.
+ */
+export async function buildEvidenceSummary(
+  user: { id: string | number },
+  profile: UserProfile,
+): Promise<UserProfile['evidenceSummary']> {
+  const payload = await getPayloadClient()
+  const items: EvidenceSourceItem[] = []
+  const today = profile.lastActiveDate || getLocalDateKey()
+  const push = (item: EvidenceSourceItem) => {
+    if (VALID_PILLARS.has(item.pillar) && item.label.trim()) items.push(item)
+  }
+
+  try {
+    const [reflections, activities] = await Promise.all([
+      payload.find({
+        collection: 'daily-reflections' as never,
+        user: user as never,
+        overrideAccess: false,
+        where: { user: { equals: user.id } },
+        sort: '-createdAt',
+        limit: 100,
+        depth: 0,
+      } as never),
+      payload.find({
+        collection: 'activity-events' as never,
+        overrideAccess: true,
+        where: { user: { equals: user.id } },
+        sort: '-createdAt',
+        limit: 200,
+        depth: 0,
+      } as never),
+    ])
+
+    for (const raw of reflections.docs) {
+      const doc = raw as unknown as Record<string, unknown>
+      const occurredAt = typeof doc.createdAt === 'string' ? doc.createdAt : `${String(doc.dateKey || today)}T12:00:00.000Z`
+      const ritualsCompleted = Math.max(0, Math.round(Number(doc.ritualsCompleted) || 0))
+      const xpEarned = Math.max(0, Math.round(Number(doc.xpEarned) || 0))
+      const mood = typeof doc.mood === 'string' ? doc.mood : 'reflected'
+      const anchor = profile.answers.anchorPillar
+      if (ritualsCompleted || xpEarned) {
+        push({
+          id: `reflection-${String(doc.id)}`,
+          pillar: anchor,
+          stance: 'supporting',
+          kind: 'reflection',
+          label: `Sealed ${eventDateLabel(occurredAt)} with ${ritualsCompleted} ritual${ritualsCompleted === 1 ? '' : 's'} kept and ${xpEarned} XP earned.`,
+          occurredAt,
+          weight: 1.4,
+        })
+      }
+      push({
+        id: `reflection-mood-${String(doc.id)}`,
+        pillar: anchor,
+        stance: 'supporting',
+        kind: 'reflection',
+        label: `Evening reflection recorded on ${eventDateLabel(occurredAt)}; mood logged as ${mood}.`,
+        occurredAt,
+        weight: 0.8,
+      })
+    }
+
+    const eventKinds = new Map<string, EvidenceSourceItem['kind']>([
+      ['ritual_completed', 'ritual'],
+      ['win_logged', 'win'],
+      ['quest_completed', 'quest'],
+      ['day_sealed', 'reflection'],
+    ])
+    for (const raw of activities.docs) {
+      const doc = raw as unknown as Record<string, unknown>
+      const eventType = typeof doc.eventType === 'string' ? doc.eventType : ''
+      const kind = eventKinds.get(eventType)
+      const pillar = pickEnum<PillarId>(doc.pillar, VALID_PILLARS, profile.answers.anchorPillar)
+      const occurredAt = typeof doc.createdAt === 'string' ? doc.createdAt : `${today}T12:00:00.000Z`
+      if (kind) {
+        push({
+          id: `activity-${String(doc.id)}`,
+          pillar,
+          stance: 'supporting',
+          kind,
+          label: safeActivityLabel(doc.label, eventType.replaceAll('_', ' ')),
+          occurredAt,
+          weight: kind === 'quest' ? 1.8 : kind === 'reflection' ? 1.3 : 1,
+        })
+      }
+    }
+  } catch (err) {
+    console.error('[evidence] durable history lookup failed:', err)
+  }
+
+  for (const ritual of profile.rituals) {
+    push({
+      id: `current-ritual-${ritual.id}`,
+      pillar: ritual.pillar,
+      stance: ritual.completed ? 'supporting' : 'counter',
+      kind: 'ritual',
+      label: ritual.completed
+        ? `Kept today: ${ritual.title}`
+        : `Still open today: ${ritual.title}`,
+      occurredAt: `${today}T12:00:00.000Z`,
+      weight: ritual.completed ? 1 : 0.45,
+    })
+  }
+
+  for (const moment of profile.loggedMoments) {
+    push({
+      id: `current-win-${moment.id}`,
+      pillar: moment.pillar,
+      stance: 'supporting',
+      kind: 'win',
+      label: `Logged win: ${moment.title}`,
+      occurredAt: `${today}T12:00:00.000Z`,
+      weight: 1.25,
+    })
+  }
+
+  if (profile.weeklyQuest?.completed) {
+    push({
+      id: `current-quest-${profile.weeklyQuest.id}`,
+      pillar: profile.weeklyQuest.pillar,
+      stance: 'supporting',
+      kind: 'quest',
+      label: `Weekly quest kept: ${profile.weeklyQuest.title}`,
+      occurredAt: `${today}T12:00:00.000Z`,
+      weight: 1.8,
+    })
+  }
+
+  profile.weekDots.forEach((dot, index) => {
+    if (dot !== 'grace') return
+    push({
+      id: `grace-${index}-${today}`,
+      pillar: profile.answers.anchorPillar,
+      stance: 'counter',
+      kind: 'rhythm',
+      label: 'Grace day recorded in the current 7-day rhythm.',
+      occurredAt: `${today}T12:00:00.000Z`,
+      weight: 0.7,
+    })
+  })
+
+  return summarizePillarEvidence(profile, items)
 }
 
 /** Builds a strictly allowlisted Payload update object from a UserProfile */

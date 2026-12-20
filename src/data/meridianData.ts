@@ -279,6 +279,89 @@ export function getBadgeMeta(id: string): BadgeMeta | undefined {
   return BADGE_CATALOG.find((b) => b.id === id);
 }
 
+export interface EvidenceSourceItem {
+  id: string;
+  pillar: PillarId;
+  stance: 'supporting' | 'counter';
+  kind: 'ritual' | 'win' | 'reflection' | 'quest' | 'rhythm';
+  label: string;
+  occurredAt: string;
+  weight: number;
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Recency-weighted confidence for a pillar's Meridian evidence.
+ * Repeated, varied, recent proof strengthens confidence; sparse, old,
+ * or one-sided evidence keeps it cautious. This is a transparent
+ * product heuristic, not a statistical measurement.
+ */
+export function summarizePillarEvidence(
+  profile: Pick<UserProfile, 'scores' | 'answers' | 'weekDots'>,
+  items: EvidenceSourceItem[],
+  now = new Date(),
+): import('../types/meridian').PillarEvidenceSummary[] {
+  const nowMs = now.getTime();
+
+  const recencyWeight = (iso: string) => {
+    const ageDays = Math.max(0, (nowMs - new Date(iso).getTime()) / DAY_MS);
+    if (!Number.isFinite(ageDays)) return 0.15;
+    if (ageDays <= 7) return 1;
+    if (ageDays <= 30) return 0.8;
+    if (ageDays <= 90) return 0.55;
+    return 0.3;
+  };
+
+  return PILLAR_ORDER.map((pillar) => {
+    const scoped = items
+      .filter((item) => item.pillar === pillar && Number.isFinite(new Date(item.occurredAt).getTime()))
+      .map((item) => ({
+        ...item,
+        label: item.label.trim().slice(0, 180),
+        weight: Math.max(0.1, Math.min(3, Number(item.weight) || 0.1)) * recencyWeight(item.occurredAt),
+      }))
+      .filter((item) => item.label)
+      .sort((a, b) => +new Date(b.occurredAt) - +new Date(a.occurredAt));
+
+    const supporting = scoped.filter((item) => item.stance === 'supporting');
+    const counter = scoped.filter((item) => item.stance === 'counter');
+    const supportWeight = supporting.reduce((sum, item) => sum + item.weight, 0);
+    const counterWeight = counter.reduce((sum, item) => sum + item.weight, 0);
+    const kinds = new Set(scoped.map((item) => item.kind)).size;
+    const latestMs = scoped.length ? +new Date(scoped[0].occurredAt) : Number.NaN;
+    const latestAgeDays = Number.isFinite(latestMs) ? Math.max(0, (nowMs - latestMs) / DAY_MS) : 999;
+
+    // Amount matters up to a saturation point; variety and balance add
+    // confidence, while stale or one-sided records keep it provisional.
+    let confidenceScore = Math.min(36, supportWeight * 6);
+    confidenceScore += Math.min(18, (supporting.length + counter.length) * 2);
+    confidenceScore += kinds * 5;
+    if (supportWeight > 0 && counterWeight > 0) confidenceScore += 8;
+    if (supportWeight >= counterWeight * 2 && counterWeight > 0) confidenceScore += 4;
+    if (latestAgeDays <= 7) confidenceScore += 10;
+    else if (latestAgeDays <= 30) confidenceScore += 6;
+    else if (latestAgeDays <= 90) confidenceScore += 3;
+    confidenceScore = Math.max(0, Math.min(100, Math.round(confidenceScore)));
+
+    const confidence =
+      confidenceScore >= 72 ? 'high' : confidenceScore >= 42 ? 'medium' : 'low';
+
+    return {
+      pillar,
+      score: profile.scores[pillar] ?? 0,
+      baselineScore: profile.answers.baselineScores[pillar] ?? 0,
+      confidence,
+      confidenceScore,
+      supportWeight: Math.round(supportWeight * 10) / 10,
+      counterWeight: Math.round(counterWeight * 10) / 10,
+      latestActivityAt: scoped[0]?.occurredAt,
+      supporting: supporting.slice(0, 6),
+      counter: counter.slice(0, 4),
+    };
+  });
+}
+
 /**
  * Which badge ids this profile currently qualifies for. Pure and
  * deterministic; the server grants permanently (stored unlocks), so

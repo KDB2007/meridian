@@ -20,6 +20,8 @@ import {
   Volume2,
   VolumeX,
   X,
+  Scale,
+  ShieldCheck,
 } from 'lucide-react'
 import BrandMark from './BrandMark'
 import BadgeMedallion from './BadgeMedallion'
@@ -37,7 +39,15 @@ import {
   getArchetypeForScores,
   getBadgeMeta,
 } from '@/data/meridianData'
-import type { EarnedBadge, MoodId, PillarId, PillarScores, UserProfile } from '@/types/meridian'
+import type {
+  EarnedBadge,
+  MoodId,
+  PillarEvidenceItem,
+  PillarEvidenceSummary,
+  PillarId,
+  PillarScores,
+  UserProfile,
+} from '@/types/meridian'
 import { downloadBlueprintKeepsake } from '@/utils/exportBlueprint'
 import { playHexChime, playResonantChord, playSoftTap } from '@/utils/sound'
 
@@ -63,6 +73,37 @@ function formatClock(totalSeconds: number): string {
   return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
 }
 
+function formatEvidenceDate(iso?: string): string {
+  if (!iso) return 'No dated activity yet'
+  const date = new Date(iso)
+  return Number.isFinite(date.getTime())
+    ? new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(date)
+    : 'Earlier'
+}
+
+function confidenceStyles(confidence: PillarEvidenceSummary['confidence']) {
+  if (confidence === 'high') return 'border-[#A94723]/50 bg-[#FBE9E2] text-[#A94723]'
+  if (confidence === 'medium') return 'border-[#D8CBB2] bg-[#F6F1E7] text-[#63574B]'
+  return 'border-[#E4D8C6] bg-[#FCF9F3] text-[#756552]'
+}
+
+function EvidenceItemRow({ item, shareView }: { item: PillarEvidenceItem; shareView: boolean }) {
+  return (
+    <li className="flex gap-2.5 text-[12.5px] leading-relaxed text-[#4E4338]">
+      <span
+        aria-hidden="true"
+        className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${item.stance === 'supporting' ? 'bg-[#A94723]' : 'bg-[#B3A695]'}`}
+      />
+      <span className="min-w-0">
+        <span className="block">{shareView ? 'Personal activity hidden in share view' : item.label}</span>
+        <span className="mt-0.5 block font-mono text-[9.5px] tracking-[0.08em] uppercase text-[#756552]">
+          {shareView ? 'Private record' : formatEvidenceDate(item.occurredAt)}
+        </span>
+      </span>
+    </li>
+  )
+}
+
 export default function DashboardView() {
   const router = useRouter()
   const [profile, setProfile] = useState<UserProfile | null>(null)
@@ -73,7 +114,8 @@ export default function DashboardView() {
   const [selectedPillar, setSelectedPillar] = useState<PillarId>('discipline')
   const [hexVariant, setHexVariant] = useState<'obsidian' | 'linen'>('obsidian')
   const [pulseKey, setPulseKey] = useState(0)
-  const [tab, setTab] = useState<'today' | 'reflect'>('today')
+  const [tab, setTab] = useState<'today' | 'reflect' | 'evidence'>('today')
+  const [evidenceShareView, setEvidenceShareView] = useState(false)
   const [celebration, setCelebration] = useState<EarnedBadge[] | null>(null)
   const [greeting, setGreeting] = useState('Hello')
   const [reflection, setReflection] = useState('')
@@ -396,6 +438,10 @@ export default function DashboardView() {
   const selectedMeta = PILLARS[selectedPillar]
   const archetypeInfo = getArchetypeForScores(profile.scores)
   const earnedBadgeMap = new Map((profile.badges ?? []).map((b) => [b.badgeId, b]))
+  const selectedEvidence = (profile.evidenceSummary ?? []).find((item) => item.pillar === selectedPillar)
+  const evidenceDelta = selectedEvidence
+    ? selectedEvidence.score - selectedEvidence.baselineScore
+    : profile.scores[selectedPillar] - profile.answers.baselineScores[selectedPillar]
   const quest = profile.weeklyQuest
   const focusRitual = profile.rituals.find((r) => r.id === focusId) ?? null
   const greetingIcon =
@@ -791,7 +837,7 @@ export default function DashboardView() {
                   type="button"
                   onClick={() => setTab('reflect')}
                   aria-pressed={tab === 'reflect'}
-                  className={`inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors ${
+                  className={`inline-flex min-h-[40px] cursor-pointer items-center rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors ${
                     tab === 'reflect'
                       ? 'bg-[#211B16] font-semibold text-[#F6F1E7]'
                       : 'text-[#6E6154] hover:text-[#211B16]'
@@ -801,6 +847,18 @@ export default function DashboardView() {
                   {!profile.dayClosed && (
                     <span className="h-1.5 w-1.5 rounded-full bg-[#A94723]" />
                   )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTab('evidence')}
+                  aria-pressed={tab === 'evidence'}
+                  className={`inline-flex min-h-[40px] cursor-pointer items-center rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors ${
+                    tab === 'evidence'
+                      ? 'bg-[#211B16] font-semibold text-[#F6F1E7]'
+                      : 'text-[#6E6154] hover:text-[#211B16]'
+                  }`}
+                >
+                  Evidence
                 </button>
               </div>
               <span className="hidden font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#756552] sm:block">
@@ -817,7 +875,153 @@ export default function DashboardView() {
               </div>
             )}
 
-            {tab === 'today' ? (
+            {tab === 'evidence' ? (
+              <div className="mt-3 rounded-[28px] border border-[#E7DCCB] bg-[#FCF9F3] p-5 shadow-[0_22px_48px_-34px_rgba(33,27,22,0.4)] sm:p-6">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#A94723]">
+                      Why this score?
+                    </p>
+                    <h2 className="mt-1.5 font-serif text-[1.55rem] font-normal leading-snug text-[#211B16]">
+                      {selectedMeta.label} evidence
+                    </h2>
+                    <p className="mt-1 max-w-xl text-[12.5px] leading-relaxed text-[#6E6154]">
+                      Meridian weighs kept rituals, logged wins, quests, sealed reflections, and
+                      rhythm. Open or closed rituals appear honestly as supporting or counter
+                      signals.
+                    </p>
+                  </div>
+                  <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-[#E4D8C6] bg-[#FFFDF9] px-3 py-1.5 text-[11px] font-medium text-[#63574B]">
+                    <input
+                      type="checkbox"
+                      checked={evidenceShareView}
+                      onChange={(event) => setEvidenceShareView(event.target.checked)}
+                      className="h-4 w-4 accent-[#A94723]"
+                      aria-label="Share view: hide personal evidence details"
+                    />
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#A94723]" aria-hidden="true" />
+                    Share view
+                  </label>
+                </div>
+
+                {selectedEvidence ? (
+                  <>
+                    <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                      <div className="rounded-2xl border border-[#EADDCA] bg-[#FFFDF9] px-4 py-3">
+                        <p className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#756552]">Current</p>
+                        <p className="mt-1 font-mono text-2xl tabular-nums text-[#211B16]">
+                          {selectedEvidence.score}
+                          <span className="ml-2 text-[11px] font-medium text-[#756552]">
+                            {evidenceDelta >= 0 ? '+' : ''}
+                            {evidenceDelta} vs Day 1
+                          </span>
+                        </p>
+                      </div>
+                      <div className="rounded-2xl border border-[#EADDCA] bg-[#FFFDF9] px-4 py-3">
+                        <p className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#756552]">Confidence</p>
+                        <p className="mt-1.5">
+                          <span
+                            className={`inline-flex rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.12em] uppercase ${confidenceStyles(selectedEvidence.confidence)}`}
+                          >
+                            {selectedEvidence.confidence} · {selectedEvidence.confidenceScore}/100
+                          </span>
+                        </p>
+                      </div>
+                      <div className="rounded-2xl border border-[#EADDCA] bg-[#FFFDF9] px-4 py-3">
+                        <p className="font-mono text-[9px] tracking-[0.16em] uppercase text-[#756552]">Latest proof</p>
+                        <p className="mt-1 text-[13px] font-medium text-[#211B16]">
+                          {evidenceShareView ? 'Hidden in share view' : formatEvidenceDate(selectedEvidence.latestActivityAt)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#EFE7DA]" aria-hidden="true">
+                      <div
+                        className="h-full rounded-full bg-[#A94723] transition-[width] duration-500"
+                        style={{ width: `${selectedEvidence.confidenceScore}%` }}
+                      />
+                    </div>
+
+                    <div className="mt-6 grid gap-6 md:grid-cols-2">
+                      <section aria-labelledby="supporting-evidence-title">
+                        <h3 id="supporting-evidence-title" className="flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase text-[#211B16]">
+                          <Scale className="h-3.5 w-3.5 text-[#A94723]" aria-hidden="true" />
+                          Supporting evidence
+                          <span className="font-normal normal-case tracking-normal text-[#756552]">
+                            {evidenceShareView ? 'hidden' : `${selectedEvidence.supporting.length} recent items`}
+                          </span>
+                        </h3>
+                        {evidenceShareView ? (
+                          <p className="mt-3 rounded-xl bg-[#F7F1E6] px-3.5 py-3 text-[12.5px] leading-relaxed text-[#63574B]">
+                            Personal activity details are hidden in share view. Scores, confidence,
+                            and methodology remain visible.
+                          </p>
+                        ) : selectedEvidence.supporting.length ? (
+                          <ul className="mt-3 space-y-2.5">
+                            {selectedEvidence.supporting.map((item) => (
+                              <EvidenceItemRow key={item.id} item={item} shareView={false} />
+                            ))}
+                          </ul>
+                        ) : (
+                          <p className="mt-3 text-[12.5px] leading-relaxed text-[#756552]">
+                            No supporting activity yet for this pillar. A kept ritual or logged win
+                            will appear here.
+                          </p>
+                        )}
+                      </section>
+
+                      <section aria-labelledby="counter-evidence-title">
+                        <h3 id="counter-evidence-title" className="flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase text-[#211B16]">
+                          <Scale className="h-3.5 w-3.5 text-[#756552]" aria-hidden="true" />
+                          Counter-evidence
+                          <span className="font-normal normal-case tracking-normal text-[#756552]">
+                            {evidenceShareView ? 'hidden' : `${selectedEvidence.counter.length} recent items`}
+                          </span>
+                        </h3>
+                        {evidenceShareView ? (
+                          <p className="mt-3 rounded-xl bg-[#F7F1E6] px-3.5 py-3 text-[12.5px] leading-relaxed text-[#63574B]">
+                            Counter-evidence counts are hidden with the private activity details.
+                          </p>
+                        ) : selectedEvidence.counter.length ? (
+                          <ul className="mt-3 space-y-2.5">
+                            {selectedEvidence.counter.map((item) => (
+                              <EvidenceItemRow key={item.id} item={item} shareView={false} />
+                            ))}
+                          </ul>
+                        ) : (
+                          <p className="mt-3 text-[12.5px] leading-relaxed text-[#756552]">
+                            Nothing is currently counting against this pillar.
+                          </p>
+                        )}
+                      </section>
+                    </div>
+
+                    <details className="mt-6 rounded-2xl border border-[#EADDCA] bg-[#FFFDF9] px-4 py-3">
+                      <summary className="cursor-pointer text-[13px] font-medium text-[#211B16]">
+                        How confidence is calculated
+                      </summary>
+                      <div className="mt-2 space-y-2 text-[12.5px] leading-relaxed text-[#63574B]">
+                        <p>
+                          Confidence rises with repeated, varied, pillar-specific proof and falls
+                          when evidence is sparse, one-sided, or old. Recent activity counts most;
+                          older proof gradually counts less.
+                        </p>
+                        <p>
+                          Sealed reflections contribute only their date, mood, completion count,
+                          and XP — never the reflection text itself. Share view hides personal
+                          activity labels and dates while preserving scores, confidence, and this
+                          methodology.
+                        </p>
+                      </div>
+                    </details>
+                  </>
+                ) : (
+                  <p className="mt-5 rounded-xl bg-[#F7F1E6] px-4 py-3 text-[13px] leading-relaxed text-[#63574B]">
+                    Evidence will appear here once Meridian has activity for the selected pillar.
+                  </p>
+                )}
+              </div>
+            ) : tab === 'today' ? (
               <div className="mt-3 rounded-[28px] border border-[#E7DCCB] bg-[#FCF9F3] p-5 shadow-[0_22px_48px_-34px_rgba(33,27,22,0.4)] sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
